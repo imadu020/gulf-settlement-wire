@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gulf-settlement-wire.pages.dev/sitemap.xml
