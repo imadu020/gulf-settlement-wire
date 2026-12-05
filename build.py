@@ -115,6 +115,11 @@ article.post th{background:#795548;color:#fff}
 .faq summary{font-weight:700;cursor:pointer;color:#795548}
 .faq p{margin:8px 0 2px}
 @media (max-width:640px){.hero h1{font-size:1.6rem}article.post h1{font-size:1.5rem}.header-in{gap:14px}}
+
+.ad-slot{margin:22px auto;text-align:center}
+.ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
+.ad-slot.filled .ad-label{display:block}
+@media (max-width:760px){.ad-slot.leader-slot{display:none}}
 """
 
 # ---------------------------------------------------------------- posts
@@ -552,6 +557,7 @@ def header(current=""):
     <nav class="main-nav" aria-label="Main">{links}</nav>
   </div>
 </header>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
 """
 
 RELATED_SITES = [
@@ -653,13 +659,14 @@ def directory_section():
 
 
 def footer():
-    return related_sites() + f"""<footer class="site-footer">
+    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + f"""<footer class="site-footer">
   <div class="wrap">
     <p><strong>{SITE}</strong> — final settlement, gratuity and exit rights for Pakistani, Indian and Bangladeshi workers in Saudi Arabia, the UAE and the wider Gulf, explained in plain English by the Wire desk. An independent blog, not a government website and not a law firm.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/calculators/">Calculators</a> · <a href="/category/saudi-arabia/">Saudi Arabia</a> · <a href="/category/uae/">UAE</a> · <a href="/category/leaving-the-gulf/">Leaving the Gulf</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/calculators/">Calculators</a> · <a href="/category/saudi-arabia/">Saudi Arabia</a> · <a href="/category/uae/">UAE</a> · <a href="/category/leaving-the-gulf/">Leaving the Gulf</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/596d6bd3fa5c794d67fee3021fcaa68d" target="_blank" rel="sponsored noopener">Sponsored</a></p>
     <p class="foot-note"><strong>Information, not legal advice.</strong> Everything on this site is general information about the law as published by official sources, checked on {CHECKED}. It is not legal advice for your situation. For a dispute or a large amount of money, confirm your position with the labour ministry (HRSD in Saudi Arabia, MOHRE in the UAE) or a qualified lawyer.</p>
   </div>
 </footer>
+<script src="/assets/js/ads.js" defer></script>
 </body>
 </html>
 """
@@ -950,7 +957,7 @@ def page_privacy():
     <ul>
       <li>The site is served as static files. Standard hosting logs (such as IP address, browser type and pages visited) may be kept by the hosting provider for security and reliability, as on most websites.</li>
       <li>The search box on the home page runs entirely in your browser against a public index of our own posts. Nothing you type into it is sent anywhere.</li>
-      <li>This site sets no advertising or analytics cookies of its own.</li>
+      <li>This site sets no advertising or analytics cookies of its own. Ads are served by Adsterra; ad partners may use cookies to show and measure ads.</li>
     </ul>
     <h2>Links out</h2>
     <p>Posts link to official sources and to sister sites. Those sites have their own privacy policies, which govern your visit once you leave this one.</p>
