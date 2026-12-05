@@ -67,6 +67,12 @@ article.post th{background:#795548;color:#fff}
 .cat-head h1{font-size:1.9rem;margin:6px 0 10px}
 .plain{max-width:760px}
 .plain h1{font-size:1.9rem}
+.related-sites{margin-top:10px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:14px 0 4px}
+.related-card{display:flex;flex-direction:column;gap:5px;border:1px solid #e3d9d4;border-top:5px solid #795548;border-radius:10px;padding:15px 17px;text-decoration:none;color:#1a1a1a;background:#fff}
+.related-card:hover{border-color:#795548}
+.related-name{font-weight:800;font-size:1.05rem;color:#795548}
+.related-desc{font-size:.92rem;color:#444}
 .site-footer{border-top:3px solid #795548;margin-top:44px;padding:26px 0 34px}
 .site-footer p{max-width:820px}
 .foot-links a{margin-right:4px}
@@ -187,6 +193,10 @@ function uaeCalc(){
 ['ua-basic','ua-years','ua-months'].forEach(function(id){ document.getElementById(id).addEventListener('input', uaeCalc); });
 saudiCalc(); uaeCalc();
 </script>
+<section class="related-sites wrap">
+    <h2 class="sec">Related sites</h2>
+    <div class="related-grid"><a class="related-card" href="https://work-abroad-finder.pages.dev"><span class="related-name">Work-Abroad Finder</span><span class="related-desc">Official work-abroad schemes matched to your passport and age</span></a><a class="related-card" href="https://uae-fines-hub.pages.dev"><span class="related-name">UAE Fines Hub</span><span class="related-desc">UAE visa status, overstay fines and exit rules in plain words</span></a><a class="related-card" href="https://pakcalc.pages.dev"><span class="related-name">PakCalc</span><span class="related-desc">Pakistan income tax and salary calculators for 2026-27</span></a></div>
+  </section>
 <footer class="site-footer">
   <div class="wrap">
     <p><strong>Gulf Settlement Wire</strong> — final settlement, gratuity and exit rights for Pakistani, Indian and Bangladeshi workers in Saudi Arabia, the UAE and the wider Gulf, explained in plain English by the Wire desk. An independent blog, not a government website and not a law firm.</p>

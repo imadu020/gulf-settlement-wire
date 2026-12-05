@@ -82,6 +82,12 @@ article.post th{background:#795548;color:#fff}
 .cat-head h1{font-size:1.9rem;margin:6px 0 10px}
 .plain{max-width:760px}
 .plain h1{font-size:1.9rem}
+.related-sites{margin-top:10px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:14px 0 4px}
+.related-card{display:flex;flex-direction:column;gap:5px;border:1px solid #e3d9d4;border-top:5px solid #795548;border-radius:10px;padding:15px 17px;text-decoration:none;color:#1a1a1a;background:#fff}
+.related-card:hover{border-color:#795548}
+.related-name{font-weight:800;font-size:1.05rem;color:#795548}
+.related-desc{font-size:.92rem;color:#444}
 .site-footer{border-top:3px solid #795548;margin-top:44px;padding:26px 0 34px}
 .site-footer p{max-width:820px}
 .foot-links a{margin-right:4px}
@@ -538,8 +544,24 @@ def header(current=""):
 </header>
 """
 
+RELATED_SITES = [
+    ("Work-Abroad Finder", "https://work-abroad-finder.pages.dev", "Official work-abroad schemes matched to your passport and age"),
+    ("UAE Fines Hub", "https://uae-fines-hub.pages.dev", "UAE visa status, overstay fines and exit rules in plain words"),
+    ("PakCalc", "https://pakcalc.pages.dev", "Pakistan income tax and salary calculators for 2026-27"),
+]
+
+def related_sites():
+    cards = "".join(
+        f'<a class="related-card" href="{u}"><span class="related-name">{n}</span>'
+        f'<span class="related-desc">{d}</span></a>' for n, u, d in RELATED_SITES)
+    return f"""<section class="related-sites wrap">
+    <h2 class="sec">Related sites</h2>
+    <div class="related-grid">{cards}</div>
+  </section>
+"""
+
 def footer():
-    return f"""<footer class="site-footer">
+    return related_sites() + f"""<footer class="site-footer">
   <div class="wrap">
     <p><strong>{SITE}</strong> — final settlement, gratuity and exit rights for Pakistani, Indian and Bangladeshi workers in Saudi Arabia, the UAE and the wider Gulf, explained in plain English by the Wire desk. An independent blog, not a government website and not a law firm.</p>
     <p class="foot-links"><a href="/">Home</a> · <a href="/calculators/">Calculators</a> · <a href="/category/saudi-arabia/">Saudi Arabia</a> · <a href="/category/uae/">UAE</a> · <a href="/category/leaving-the-gulf/">Leaving the Gulf</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
