@@ -10,8 +10,8 @@ import json, os
 
 BASE = "https://gulf-settlement-wire.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "4 December 2026"
-DATE = "2026-12-04"
+CHECKED = "5 December 2026"
+DATE = "2026-12-05"
 INDEXNOW_KEY = "cd28c708ed2e01fb2404d06555c00c87"
 ACCENT = "#795548"
 SITE = "Gulf Settlement Wire"
@@ -20,7 +20,7 @@ LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
         '<path d="M14 12 L26 52 L32 30 L38 52 L50 12" stroke="#fff" stroke-width="7" '
         'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
-NAV = [("/", "Home"), ("/category/saudi-arabia/", "Saudi Arabia"),
+NAV = [("/", "Home"), ("/calculators/", "Calculators"), ("/category/saudi-arabia/", "Saudi Arabia"),
        ("/category/uae/", "UAE"), ("/category/leaving-the-gulf/", "Leaving the Gulf"),
        ("/about/", "About")]
 
@@ -87,6 +87,19 @@ article.post th{background:#795548;color:#fff}
 .foot-links a{margin-right:4px}
 .foot-note{font-size:.88rem;color:#555}
 .notfound{padding:60px 0}
+.calc{border:2px solid #795548;border-radius:10px;padding:20px 22px;margin:22px 0;max-width:760px}
+.calc h2{margin-top:0}
+.calc label{display:block;font-weight:700;margin:14px 0 4px}
+.calc input,.calc select{width:100%;max-width:340px;padding:10px 12px;border:2px solid #795548;border-radius:8px;font-size:1rem}
+.calc .row{display:flex;gap:16px;flex-wrap:wrap}
+.calc .row>div{flex:1;min-width:150px}
+.calc .result{margin-top:18px;border-left:6px solid #795548;background:#faf6f3;padding:12px 16px;border-radius:6px}
+.calc .result .big{font-size:1.5rem;font-weight:800;color:#795548}
+.calc .result p{margin:6px 0}
+.faq{max-width:760px}
+.faq details{border:1px solid #e3d9d4;border-radius:8px;padding:12px 16px;margin:10px 0}
+.faq summary{font-weight:700;cursor:pointer;color:#795548}
+.faq p{margin:8px 0 2px}
 @media (max-width:640px){.hero h1{font-size:1.6rem}article.post h1{font-size:1.5rem}.header-in{gap:14px}}
 """
 
@@ -305,6 +318,139 @@ POSTS = [
   ]),
 
  dict(
+  slug="saudi-final-settlement-deadline-article-88",
+  title="Saudi final settlement deadline: one week, or two if you resigned (Article 88)",
+  desc="Saudi Labour Law Article 88: your employer must pay your wage and settle all entitlements within one week of the contract ending — two weeks if you ended the contract. What the deadline covers, when the clock starts, and what to do when it passes.",
+  category="saudi-arabia",
+  law="Saudi Labour Law, Article 88",
+  read="6 min read",
+  body="""
+<p>UAE workers have a famous deadline: 14 days for final dues, under Article 53. Saudi Arabia has one too — and it is shorter. Article 88 of the Saudi Labour Law gives your employer <strong>one week</strong> from the end of the contract to pay your wage and settle all your entitlements, extended to <strong>two weeks</strong> only when you are the one who ended the contract. Many workers do not know this clock exists, so settlements drift for months while "the paperwork" moves. This post explains the rule, what it covers, and the order of steps when the week runs out.</p>
+<h2>The Article 88 rule</h2>
+<p>Article 88 says that when a worker's service ends, the employer must pay the wage and settle the worker's entitlements <strong>within a maximum of one week</strong> from the date the contractual relationship ends. Where the worker is the one who ended the contract, the entitlements must be settled in full <strong>within no more than two weeks</strong>. Two details matter. First, one week is the general rule for <em>every</em> ending — employer termination, a fixed-term contract expiring, or an ending by mutual agreement. The two-week period is a single exception, and it applies only when the ending came from you. Second, the clock runs from the end of the contract — not from the day you sign the settlement, not from when an internal clearance finishes. A slow signature does not buy the employer more time.</p>
+<h2>What must be settled inside the deadline</h2>
+<p>"Entitlements" means everything the job still owes you, not just the headline award:</p>
+<ul>
+<li>Wages up to your last working day, including any unpaid overtime or allowances due.</li>
+<li>The end-of-service award under Articles 84 and 85 — see our <a href="/posts/saudi-end-of-service-award-worked-example/">worked example</a> and the <a href="/posts/resigning-in-saudi-arabia-article-85-fractions/">resignation fractions</a>, or run your own figures in our <a href="/calculators/">Saudi end-of-service calculator</a>.</li>
+<li>Pay for annual leave you earned but did not take, under Article 111 — a separate line, explained in <a href="/posts/unused-leave-pay-final-settlement/">Unused leave pay in your final settlement</a>.</li>
+<li>Any notice pay owed under Article 76, and any ticket or repatriation entitlement in your contract.</li>
+</ul>
+<p>Article 88 also allows the employer to deduct from your dues any debt you owe that arose from the work — a genuine loan balance, for example. As in the UAE, a deduction should be a named line with an amount, not a silent reduction of the total. If a line appears that you cannot identify, query that line in writing before you sign.</p>
+<h2>When the week passes</h2>
+<ul>
+<li><strong>Step 1 — a dated written reminder.</strong> State the contract end date, the Article 88 deadline that has passed, and the amount you believe is outstanding, line by line. Keep it factual; you are building the record your next step stands on.</li>
+<li><strong>Step 2 — HRSD amicable settlement.</strong> The Ministry of Human Resources and Social Development runs an amicable-settlement route for labour disputes, reachable through its labour e-services and the call centre on <strong>19911</strong>. Most disputes that settle, settle here — an official summons concentrates minds in a way a worker's email cannot.</li>
+<li><strong>Step 3 — the labour court.</strong> If amicable settlement fails, the claim goes to the labour court. Do not let this drift: under Article 234 of the Labour Law, a claim for a right under the law is generally not accepted more than <strong>12 months</strong> after the employment relationship ended, unless the court accepts an excuse or the other side acknowledges the right.</li>
+</ul>
+<h2>The trap: signing the release too early</h2>
+<p>Workers are often handed a "full and final settlement" release to sign before the money arrives, on the promise that payment follows. Two protections exist. The Article 88 deadline runs from the end of the contract regardless of when — or whether — you sign, so a signature cannot lawfully push your payment date later. And under Article 8 of the Labour Law, a release or settlement of your legal rights given <em>while the contract is still running</em> is void unless it is more favourable to you. Neither protection is a reason to sign carelessly: never sign a receipt for money you have not received, and never sign a blank or undated document. If the transfer is real, it can arrive before the signature.</p>
+<h2>Saudi and UAE deadlines, side by side</h2>
+<table>
+<tr><th></th><th>Saudi Arabia</th><th>UAE</th></tr>
+<tr><td>Payment deadline</td><td>1 week; 2 weeks if the worker ended the contract (Art. 88)</td><td>14 days from the contract's end (Art. 53)</td></tr>
+<tr><td>Covers</td><td>Wage and all entitlements</td><td>Wages and all entitlements</td></tr>
+<tr><td>First escalation</td><td>HRSD amicable settlement / 19911</td><td>MOHRE complaint</td></tr>
+</table>
+<p>The Saudi deadline is the tightest in this table, which makes it the easiest to miss — workers often assume they have a month. You do not. Put the date in your diary on your last day, and work the rest of your departure around it with the <a href="/posts/gulf-final-exit-master-checklist/">Gulf final-exit master checklist</a>.</p>
+""",
+  sources=[
+    "Saudi Labour Law (Royal Decree No. M/51), Articles 8, 84, 85, 88, 111 and 234 — official English text published by the Ministry of Human Resources and Social Development (HRSD), hrsd.gov.sa.",
+    "Ministry of Human Resources and Social Development (HRSD), Saudi Arabia — hrsd.gov.sa; amicable settlement of labour disputes via HRSD labour e-services; call centre 19911.",
+  ]),
+
+ dict(
+  slug="notice-period-pay-saudi-uae-who-owes-whom",
+  title="Notice pay: 30, 60 or 90 days — who owes whom in Saudi Arabia and the UAE",
+  desc="Notice periods decide real money at the end of a Gulf job. Saudi Arabia: 30 days if you resign, 60 if the employer ends an open-ended contract (Article 75). UAE: 30 to 90 days as your contract says (Article 43). Whoever skips notice pays the wage for it.",
+  category="leaving-the-gulf",
+  law="Saudi Labour Law Arts 75–76 · UAE Federal Decree-Law No. 33 of 2021, Article 43",
+  read="7 min read",
+  body="""
+<p>Notice is the part of leaving a job that workers treat as a formality and employers treat as a line item. Both are half right. The notice period is a legal obligation with a price tag attached: the side that fails to give it pays the other side the wage for the period that was skipped. The rules differ sharply between Saudi Arabia and the UAE, and since the Saudi amendments that took effect on 19 February 2025, they differ between the two sides of the same contract too. This post sets out both systems, in plain English, with the article for each rule.</p>
+<h2>Saudi Arabia: 30 days from you, 60 from the employer</h2>
+<p>Under Article 75 of the Saudi Labour Law, as amended in 2025, an open-ended (indefinite-term) contract can be ended by either party for a legitimate reason, with written notice:</p>
+<table>
+<tr><th>Who ends the contract</th><th>Minimum notice — monthly-paid worker</th></tr>
+<tr><td>The worker</td><td>30 days</td></tr>
+<tr><td>The employer</td><td>60 days</td></tr>
+<tr><td>Workers not paid monthly</td><td>30 days, either side</td></tr>
+</table>
+<p>A fixed-term contract is different: it ends when its term expires, so there is no notice period to serve — ending it early without a legitimate reason is a compensation question, not a notice question. Notice must be in writing. A resignation is treated as accepted once 30 days pass without a response, and the employer may defer its acceptance by up to 60 days for work reasons, stated in writing.</p>
+<h2>The price of skipping notice — Article 76</h2>
+<p>Article 76 is the part to memorise: whichever party fails to observe the notice period must pay the other party <strong>an amount equal to the worker's wage for the notice period</strong>, unless the two sides have agreed otherwise. Run the numbers on an illustrative wage of SAR 3,000 a month. If you resign from an open-ended contract and walk out the same day, you owe the employer one month's wage — SAR 3,000 — which will normally be deducted from your final settlement. If the employer ends your contract and tells you to leave immediately, the employer owes <em>you</em> two months' wage — SAR 6,000 — on top of your end-of-service award. Same article, opposite directions. This is why "just leave tonight" and "clear your desk today" are both expensive sentences.</p>
+<p>One more Saudi rule softens employer notice: while you are serving notice given by the employer, you are entitled to one full day a week, or eight hours a week, on full pay to look for another job, provided you tell the employer a day in advance.</p>
+<h2>The UAE: your contract picks a number between 30 and 90</h2>
+<p>Article 43 of Federal Decree-Law No. 33 of 2021 works differently. Either party may end the contract for a legitimate reason by written notice, and the notice period is the one agreed in your contract — but the law fences it: <strong>not less than 30 days and not more than 90 days</strong>. So a UAE contract can lawfully set 30, 60 or 90 days, and the period must be the same for both parties unless a difference favours the worker. During notice, the contract stays in force, you work if the employer asks, and you are entitled to your <strong>full wage</strong> based on your last wage.</p>
+<p>The UAE version of pay in lieu is just as strict. The party that fails to serve the notice period must pay the other a notice-period allowance <strong>equal to the worker's wage for the whole notice period, or the part not served</strong> — and this is due <em>even if no harm was caused</em> by the lack of notice. On an illustrative wage of AED 4,000 with a 60-day notice period in your contract, leaving after 30 days leaves a 30-day shortfall: AED 4,000 owed to the employer, normally netted against your final dues. If the employer ends the contract and waives your notice without your agreement, the same AED 4,000 logic runs in your favour for the unserved part. The two sides can agree to shorten or skip notice — but that agreement should be written, and it cannot be used to strip rights the law gives you.</p>
+<h2>Side by side</h2>
+<table>
+<tr><th></th><th>Saudi Arabia (Arts 75–76)</th><th>UAE (Art. 43)</th></tr>
+<tr><td>Worker's notice</td><td>30 days (open-ended)</td><td>As in contract, 30–90 days</td></tr>
+<tr><td>Employer's notice</td><td>60 days (monthly-paid, open-ended)</td><td>Same as worker's, unless a difference favours the worker</td></tr>
+<tr><td>Skipping notice costs</td><td>The worker's wage for the notice period</td><td>The worker's wage for the period not served — even if no harm resulted</td></tr>
+<tr><td>Fixed-term contracts</td><td>End on expiry; no notice period</td><td>Notice rules apply as written in the contract, within the 30–90 day fence</td></tr>
+</table>
+<h2>Before you count your settlement</h2>
+<ul>
+<li>Find the notice clause in your actual contract — in the UAE it decides the number; in Saudi Arabia check whether your contract is open-ended or fixed-term.</li>
+<li>Give notice in writing, dated, and keep a copy. A verbal resignation starts arguments, not clocks.</li>
+<li>If either side wants a shorter notice, get the agreement in writing before the last day, not after.</li>
+<li>Check your settlement sheet for a notice-pay line — in either direction — and ask for the calculation in writing if the figure surprises you.</li>
+</ul>
+<p>Notice pay is one line of the final settlement, alongside the award or gratuity and your <a href="/posts/unused-leave-pay-final-settlement/">unused leave pay</a>. The <a href="/posts/gulf-final-exit-master-checklist/">Gulf final-exit master checklist</a> puts all of them in the order to check them.</p>
+""",
+  sources=[
+    "Saudi Labour Law (Royal Decree No. M/51), Articles 75, 76 and 78, as amended with effect from 19 February 2025 — official English text published by the Ministry of Human Resources and Social Development (HRSD), hrsd.gov.sa.",
+    "UAE Federal Decree-Law No. 33 of 2021 on the Regulation of Labour Relations, Article 43 — official text via the UAE Legislation portal and u.ae.",
+    "The Official Portal of the UAE Government (u.ae) — 'Terminating employment contracts and arbitrary dismissal' (notice period of 30 to 90 days; notice-period allowance).",
+  ]),
+
+ dict(
+  slug="unused-leave-pay-final-settlement",
+  title="Unused leave pay in your final settlement: Saudi Article 111 and UAE Article 29",
+  desc="Leave you earned but never took is cash in your final settlement. Saudi Arabia: Article 111 pays for untaken days plus a part-year share, on your actual wage. UAE: Article 29 pays for unused days on your basic wage. Worked examples for both.",
+  category="leaving-the-gulf",
+  law="Saudi Labour Law Arts 109 & 111 · UAE Federal Decree-Law No. 33 of 2021, Article 29",
+  read="7 min read",
+  body="""
+<p>Ask a room of Gulf workers what their final settlement contains and most will name the end-of-service award or the gratuity — then stop. The line they forget is the leave balance: days of annual leave earned, never taken, and converted into cash when the job ends. On a long service record it is routinely worth a month of pay or more, and it is the line most often calculated wrong, because the part-year share gets left out. Both Saudi Arabia and the UAE require it to be paid. The articles, the wage each country uses, and the arithmetic are different — here they are side by side.</p>
+<h2>Saudi Arabia: Article 111 pays for every untaken day</h2>
+<p>The entitlement itself sits in Article 109 of the Saudi Labour Law: at least <strong>21 days</strong> of paid annual leave a year, rising to at least <strong>30 days</strong> once you complete five consecutive years with the same employer. During the job, that leave cannot be waived or swapped for cash — it is rest the law insists you actually get the chance to take. Article 111 is what happens at the end: a worker who leaves before using leave days is entitled to <strong>a wage for the leave days not taken</strong>, and — the part that gets missed — to <strong>leave pay for the portion of the year in proportion to the time spent in it</strong>. Leave mid-year and you are still owed the fraction of that year's leave you had already earned.</p>
+<div class="example">
+<p><strong>Illustrative example only — not a real person's case.</strong> Your last wage is SAR 6,000 a month, you have 4 years of service (21 leave days a year), 12 unused days carried in your balance, and you leave exactly halfway through your final leave year.</p>
+<p>Daily wage: SAR 6,000 ÷ 30 = SAR 200.</p>
+<p>Part-year share: 21 days × 6/12 = 10.5 days.</p>
+<p>Total days owed: 12 + 10.5 = 22.5 days.</p>
+<p>Unused leave pay: 22.5 × SAR 200 = <strong>SAR 4,500</strong> — paid on top of your end-of-service award.</p>
+</div>
+<p>Two Saudi points to hold on to. The wage used is your actual wage — basic plus the fixed allowances that form part of your wage — not basic alone. And a resignation does not reduce leave pay: Article 85 cuts the end-of-service award, but Article 111 leave pay is owed in full however the job ended. If your settlement shows a reduced leave line "because you resigned", that is an error worth querying in writing.</p>
+<h2>The UAE: Article 29 pays on the basic wage</h2>
+<p>Article 29 of Federal Decree-Law No. 33 of 2021 sets UAE annual leave at <strong>30 days</strong> a year after one year of service, and two days for each month of service once you pass six months but have not yet completed a year. Article 29(9) covers the exit: a worker who leaves before taking accrued leave is entitled to the wage for those days, with part-year leave paid in proportion — and here is the UAE twist — <strong>calculated according to the basic wage</strong>. The same basic-only rule that governs gratuity under Article 51 governs leave pay on the way out.</p>
+<div class="example">
+<p><strong>Illustrative example only — not a real person's case.</strong> Your basic salary is AED 2,000 a month (total package AED 4,000 with allowances), and you leave with 15 unused leave days.</p>
+<p>Daily rate on basic: AED 2,000 ÷ 30 = AED 66.67.</p>
+<p>Unused leave pay: 15 × AED 66.67 = <strong>AED 1,000</strong>.</p>
+<p>The total-salary mistake would give AED 2,000 — double, and wrong, for exactly the reason set out in <a href="/posts/uae-gratuity-basic-salary-only/">UAE gratuity is on basic salary only</a>.</p>
+</div>
+<p>Your employer may not simply freeze your leave forever, either: Article 29 also provides that an employer may not prevent a worker from using accrued annual leave for more than two years. And like every other line of the UAE settlement, leave pay falls under Article 53 — it must be paid within 14 days of the contract ending, as we set out in <a href="/posts/uae-final-dues-14-days-late/">Final dues within 14 days (UAE)</a>.</p>
+<h2>Checking the leave line on your settlement sheet</h2>
+<ul>
+<li><strong>Get your leave balance in writing before your last day</strong> — days earned, days taken, days remaining. Rebuilding it afterwards from memory is where disputes are born.</li>
+<li><strong>Add the part-year share yourself.</strong> Entitlement days × months worked in the final year ÷ 12. This is the figure most often missing.</li>
+<li><strong>Check the wage basis.</strong> Saudi Arabia: actual wage. UAE: basic wage only. A settlement using the wrong basis is wrong in a predictable direction — check which way yours leans.</li>
+<li><strong>Leave pay is separate from the award.</strong> It is not inside your gratuity or end-of-service figure; it should appear as its own line.</li>
+<li><strong>Match the days.</strong> Leave taken years ago but never recorded is a common cause of a shrunken balance — payslips and approved leave forms are your evidence.</li>
+</ul>
+<p>Leave pay rarely makes headlines, but it is real money earned day by day across your whole service. Count it before the settlement meeting, and run the full sequence — award, leave, notice, deadlines — with the <a href="/posts/gulf-final-exit-master-checklist/">Gulf final-exit master checklist</a>.</p>
+""",
+  sources=[
+    "Saudi Labour Law (Royal Decree No. M/51), Articles 109 and 111 — official English text published by the Ministry of Human Resources and Social Development (HRSD), hrsd.gov.sa.",
+    "UAE Federal Decree-Law No. 33 of 2021 on the Regulation of Labour Relations, Article 29 (including paragraph 9: payment for untaken leave calculated according to the basic wage) — official text via the UAE Legislation portal and u.ae.",
+    "Ministry of Human Resources and Emiratisation (MOHRE) — mohre.gov.ae.",
+  ]),
+
+ dict(
   slug="gulf-final-exit-master-checklist",
   title="The Gulf final-exit master checklist",
   desc="Leaving Saudi Arabia or the UAE for good: the full sequence — calculating your end-of-service money, getting your passport back, clearing your dues inside the legal deadlines, and protecting your record for the next job. The Wire desk's pillar checklist.",
@@ -396,7 +542,7 @@ def footer():
     return f"""<footer class="site-footer">
   <div class="wrap">
     <p><strong>{SITE}</strong> — final settlement, gratuity and exit rights for Pakistani, Indian and Bangladeshi workers in Saudi Arabia, the UAE and the wider Gulf, explained in plain English by the Wire desk. An independent blog, not a government website and not a law firm.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/category/saudi-arabia/">Saudi Arabia</a> · <a href="/category/uae/">UAE</a> · <a href="/category/leaving-the-gulf/">Leaving the Gulf</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/calculators/">Calculators</a> · <a href="/category/saudi-arabia/">Saudi Arabia</a> · <a href="/category/uae/">UAE</a> · <a href="/category/leaving-the-gulf/">Leaving the Gulf</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p>
     <p class="foot-note"><strong>Information, not legal advice.</strong> Everything on this site is general information about the law as published by official sources, checked on {CHECKED}. It is not legal advice for your situation. For a dispute or a large amount of money, confirm your position with the labour ministry (HRSD in Saudi Arabia, MOHRE in the UAE) or a qualified lawyer.</p>
   </div>
 </footer>
@@ -453,6 +599,7 @@ def page_home():
     </div>
     <div class="search-results" id="results"></div>
     <div class="quick-links">
+      <a href="/calculators/">Gratuity calculators →</a>
       <a href="/category/saudi-arabia/">Saudi Arabia →</a>
       <a href="/category/uae/">UAE →</a>
       <a href="/category/leaving-the-gulf/">Leaving the Gulf →</a>
@@ -483,6 +630,130 @@ fetch('/posts.json').then(r=>r.json()).then(posts=>{{
     return head(f"{SITE} — Gulf final settlement, gratuity & exit rights, in plain English",
                 "Final settlement, end-of-service gratuity, resignation fractions and exit checklists for Pakistani, Indian and Bangladeshi workers in Saudi Arabia and the UAE — the article of law and a worked example in every post.",
                 "/", extra) + body + footer()
+
+FAQS = [
+ ("How is the Saudi end-of-service award calculated?",
+  "Under Article 84 of the Saudi Labour Law: half a month's last wage for each of the first five years of service, one full month's wage for each year after that, with part of a year paid in proportion. 'Wage' means the actual wage — basic pay plus fixed allowances — not basic salary alone."),
+ ("How much do I get if I resign in Saudi Arabia?",
+  "Article 85 applies a fraction to your Article 84 award: nothing under 2 years of service, one-third from 2 years up to and including 5 years, two-thirds after 5 years and under 10 years, and the full award at 10 years or more."),
+ ("How is UAE gratuity calculated?",
+  "Under Article 51 of Federal Decree-Law No. 33 of 2021: 21 days of BASIC salary for each of the first five years and 30 days of basic salary for each year after, using a daily rate of monthly basic salary divided by 30. Allowances never count, you must complete one year of service, and the total is capped at two years' wage."),
+ ("Does resigning reduce my UAE gratuity?",
+  "No. Since Federal Decree-Law No. 33 of 2021 took effect on 2 February 2022, resigning no longer reduces UAE gratuity. The old resignation fractions were abolished; the amount depends on your basic salary and length of service only."),
+ ("How long does my employer have to pay my final settlement?",
+  "In the UAE, Article 53 gives the employer 14 days from the end of the contract to pay all wages and entitlements. In Saudi Arabia, Article 88 allows one week from the end of the contract — two weeks if you were the one who ended the contract."),
+ ("What notice period applies when I leave a Gulf job?",
+  "In Saudi Arabia, on an open-ended contract, the worker gives at least 30 days' written notice and the employer at least 60 days (monthly-paid workers), under Article 75. In the UAE, Article 43 sets the notice period in your contract at between 30 and 90 days. In both countries, the side that skips notice pays the other the wage for the period not served."),
+ ("Is unused annual leave paid in my final settlement?",
+  "Yes. In Saudi Arabia, Article 111 pays for leave days earned but not taken, plus a proportional share for part of a year, on your actual wage. In the UAE, Article 29 pays for untaken accrued leave in proportion, calculated on your basic wage."),
+]
+
+def faq_schema():
+    data = {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS]}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
+CALC_JS = """
+<script>
+function fmt(n, cur){ return cur + ' ' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+function saudiCalc(){
+  var wage = parseFloat(document.getElementById('sa-wage').value) || 0;
+  var yrs = (parseFloat(document.getElementById('sa-years').value) || 0) + (parseFloat(document.getElementById('sa-months').value) || 0) / 12;
+  var mode = document.getElementById('sa-mode').value;
+  var first = Math.min(yrs, 5), rest = Math.max(yrs - 5, 0);
+  var full = wage * 0.5 * first + wage * rest;
+  var frac = 1, label = 'Full award (employer ended the contract, or it expired)';
+  if (mode === 'resign'){
+    if (yrs < 2){ frac = 0; label = 'Nothing — under 2 years of service (Article 85)'; }
+    else if (yrs <= 5){ frac = 1/3; label = 'One-third of the award (Article 85)'; }
+    else if (yrs < 10){ frac = 2/3; label = 'Two-thirds of the award (Article 85)'; }
+    else { frac = 1; label = 'Full award — 10 years or more (Article 85)'; }
+  }
+  document.getElementById('sa-out').innerHTML =
+    '<p>First five years: ' + first.toFixed(2) + ' yrs \\u00d7 half a month \\u00d7 ' + fmt(wage, 'SAR') + ' = <strong>' + fmt(wage * 0.5 * first, 'SAR') + '</strong></p>' +
+    '<p>Years after the fifth: ' + rest.toFixed(2) + ' yrs \\u00d7 one month \\u00d7 ' + fmt(wage, 'SAR') + ' = <strong>' + fmt(wage * rest, 'SAR') + '</strong></p>' +
+    '<p>Full Article 84 award: <strong>' + fmt(full, 'SAR') + '</strong></p>' +
+    '<p>' + label + '</p>' +
+    '<p class="big">Your award: ' + fmt(full * frac, 'SAR') + '</p>';
+}
+function uaeCalc(){
+  var basic = parseFloat(document.getElementById('ua-basic').value) || 0;
+  var yrs = (parseFloat(document.getElementById('ua-years').value) || 0) + (parseFloat(document.getElementById('ua-months').value) || 0) / 12;
+  var out = document.getElementById('ua-out');
+  if (yrs < 1){
+    out.innerHTML = '<p>Under one year of continuous service, no gratuity is due yet under Article 51.</p><p class="big">Your gratuity: ' + fmt(0, 'AED') + '</p>';
+    return;
+  }
+  var days = 21 * Math.min(yrs, 5) + 30 * Math.max(yrs - 5, 0);
+  var amt = basic / 30 * days;
+  var cap = basic * 24, capped = amt > cap;
+  if (capped) amt = cap;
+  out.innerHTML =
+    '<p>Daily basic rate: ' + fmt(basic, 'AED') + ' \\u00f7 30 = <strong>' + fmt(basic / 30, 'AED') + '</strong></p>' +
+    '<p>Gratuity days earned: <strong>' + days.toFixed(1) + ' days</strong> (21 per year for the first five years, 30 per year after)</p>' +
+    (capped ? '<p>The two-years\\u2019-wage cap under Article 51 applies, so the amount is capped at ' + fmt(cap, 'AED') + '.</p>' : '') +
+    '<p class="big">Your gratuity: ' + fmt(amt, 'AED') + '</p>';
+}
+['sa-wage','sa-years','sa-months','sa-mode'].forEach(function(id){ document.getElementById(id).addEventListener('input', saudiCalc); document.getElementById(id).addEventListener('change', saudiCalc); });
+['ua-basic','ua-years','ua-months'].forEach(function(id){ document.getElementById(id).addEventListener('input', uaeCalc); });
+saudiCalc(); uaeCalc();
+</script>
+"""
+
+def page_calculators():
+    desc = ("Free in-browser gratuity calculators: Saudi end-of-service award under Articles 84–85 "
+            "(with the resignation fractions) and UAE gratuity under Article 51 on basic salary only. "
+            "No sign-up, nothing you type leaves your browser.")
+    faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQS)
+    body = f"""{header("/calculators/")}
+<main class="wrap">
+  <section class="cat-head">
+    <p class="kicker">Calculators · Run in your browser</p>
+    <h1>Gratuity calculators: Saudi Arabia &amp; UAE</h1>
+    <p class="lede" style="max-width:720px">The same formulas as our verified posts, on your own figures. Nothing you type is sent anywhere — the maths runs on this page, in your browser. Defaults are the worked examples from our posts, so you can check the calculators against them.</p>
+  </section>
+  {NOTICE}
+  <div class="calc">
+    <h2>Saudi Arabia — end-of-service award (Articles 84 &amp; 85)</h2>
+    <p>Half a month's last wage for each of the first five years, a full month for every year after. On resignation, Article 85 pays a fraction of that award. Use your <strong>last wage</strong> — basic pay plus fixed allowances. The worked example from our <a href="/posts/saudi-end-of-service-award-worked-example/">Article 84 post</a>: SAR 2,000 for 8 years, employer ended the contract = SAR 11,000.</p>
+    <label for="sa-wage">Last monthly wage (SAR)</label>
+    <input type="number" id="sa-wage" value="2000" min="0" step="any">
+    <div class="row">
+      <div><label for="sa-years">Years of service</label><input type="number" id="sa-years" value="8" min="0" step="any"></div>
+      <div><label for="sa-months">Extra months</label><input type="number" id="sa-months" value="0" min="0" max="11" step="any"></div>
+    </div>
+    <label for="sa-mode">How did the job end?</label>
+    <select id="sa-mode">
+      <option value="end">Employer ended it / contract expired</option>
+      <option value="resign">I resigned</option>
+    </select>
+    <div class="result" id="sa-out"></div>
+  </div>
+  <div class="calc">
+    <h2>UAE — end-of-service gratuity (Article 51)</h2>
+    <p>21 days of <strong>basic salary</strong> per year for the first five years, 30 days per year after — basic only, allowances never count. Resigning does not reduce it. The worked example from our <a href="/posts/uae-gratuity-basic-salary-only/">Article 51 post</a>: AED 2,000 basic for 6 years = AED 9,000.</p>
+    <label for="ua-basic">Monthly basic salary (AED)</label>
+    <input type="number" id="ua-basic" value="2000" min="0" step="any">
+    <div class="row">
+      <div><label for="ua-years">Years of service</label><input type="number" id="ua-years" value="6" min="0" step="any"></div>
+      <div><label for="ua-months">Extra months</label><input type="number" id="ua-months" value="0" min="0" max="11" step="any"></div>
+    </div>
+    <div class="result" id="ua-out"></div>
+  </div>
+  <h2 class="sec">Questions workers ask us</h2>
+  <div class="faq">{faq_html}</div>
+  <div class="source-box">
+    <h2>Sources — checked on {CHECKED}</h2>
+    <ul>
+      <li>Saudi Labour Law (Royal Decree No. M/51), Articles 75, 84, 85, 88 and 111 — official English text published by HRSD, hrsd.gov.sa.</li>
+      <li>UAE Federal Decree-Law No. 33 of 2021, Articles 29, 43, 51 and 53 — official text via the UAE Legislation portal and u.ae.</li>
+    </ul>
+  </div>
+</main>
+{CALC_JS}"""
+    extra = web_schema("Gratuity calculators — " + SITE, desc, "/calculators/") + faq_schema()
+    return head(f"Gratuity calculators: Saudi Arabia & UAE — {SITE}", desc, "/calculators/", extra) + body + footer()
 
 def page_post(p):
     srcs = "".join(f"<li>{s}</li>" for s in p["sources"])
@@ -560,7 +831,7 @@ def page_privacy():
   <div class="plain">
     <h1>Privacy</h1>
     <p><em>Last updated {CHECKED}.</em></p>
-    <p>Gulf Settlement Wire is a static information site. It has no accounts, no comments, no contact forms and no calculators that ask for your details. We never ask for — and you should never send us — your passport number, iqama or Emirates ID number, bank details or any other personal document.</p>
+    <p>Gulf Settlement Wire is a static information site. It has no accounts, no comments and no contact forms. Its calculators run entirely in your browser — the figures you type are never sent to us or stored anywhere. We never ask for — and you should never send us — your passport number, iqama or Emirates ID number, bank details or any other personal document.</p>
     <h2>What is collected</h2>
     <ul>
       <li>The site is served as static files. Standard hosting logs (such as IP address, browser type and pages visited) may be kept by the hosting provider for security and reliability, as on most websites.</li>
@@ -609,6 +880,7 @@ def main():
     def emit(path, html, url):
         write(path, html); urls.append(url)
     emit("index.html", page_home(), "/")
+    emit("calculators/index.html", page_calculators(), "/calculators/")
     for p in POSTS:
         emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
     for slug in CATEGORIES:
