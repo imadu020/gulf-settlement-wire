@@ -693,6 +693,13 @@ def blog_schema():
             "inLanguage": "en"}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
+def website_schema():
+    data = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE,
+            "description": "Final settlement, end-of-service gratuity, resignation fractions and exit checklists for Gulf workers, in plain English.",
+            "url": BASE + "/",
+            "inLanguage": "en"}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
+
 def article_schema(p):
     data = {"@context": "https://schema.org", "@type": "Article",
             "headline": p["title"], "description": p["desc"],
@@ -719,7 +726,7 @@ def post_card(p):
 # ---------------------------------------------------------------- pages
 def page_home():
     cards = "".join(post_card(p) for p in POSTS)
-    extra = blog_schema()
+    extra = blog_schema() + website_schema()
     body = f"""{header("/")}
 <main class="wrap">
   <section class="hero">
