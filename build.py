@@ -128,6 +128,43 @@ article.post th{background:#795548;color:#fff}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}
+
+/* === Design Elevation (kit) — #795548 as field; identity hex unchanged === */
+:root{--brand:#795548;--brand-deep:#3E2723;--brand-ink:#5D4037;--tint-1:color-mix(in srgb,var(--brand) 7%,#fff);--tint-2:color-mix(in srgb,var(--brand) 14%,#fff);--line-c:color-mix(in srgb,var(--brand) 18%,#fff);--sh-1:0 1px 2px rgba(62,39,35,.06),0 10px 30px -12px rgba(62,39,35,.18);--sh-2:0 2px 4px rgba(62,39,35,.08),0 24px 48px -16px rgba(62,39,35,.28);--r-s:10px;--r-m:14px;--r-l:20px;--r-pill:999px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16.5px}
+.wrap{max-width:1180px;padding:0 24px}
+h2.sec{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin:clamp(40px,6vw,64px) 0 14px}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--brand-ink);margin:0 0 10px}
+.eyebrow.on-deep{color:#D7CCC8}
+.hero{background:linear-gradient(168deg,#5D4037,var(--brand-deep) 62%,#261512);color:#fff;padding:clamp(56px,8vw,88px) 0 clamp(48px,6vw,64px)}
+.hero h1{color:#fff;font-size:clamp(2.5rem,5.2vw,3.9rem);line-height:1.05;letter-spacing:-.025em;max-width:900px}
+.hero .kicker{color:#D7CCC8;font-size:12px;letter-spacing:.14em}
+.hero p.lede{color:#EFE7E3;font-size:1.2rem;line-height:1.55}
+.hero p.free-line{color:#D7CCC8}
+.hero .search-box input{border:none;border-radius:var(--r-s);box-shadow:var(--sh-2)}
+.hero .quick-links a{background:#fff;color:var(--brand-deep);border-radius:var(--r-pill);box-shadow:var(--sh-1)}
+.hero .quick-links a.alt{background:transparent;color:#fff;border:2px solid #fff}
+.post-card{border:1px solid var(--line-c);border-radius:var(--r-m);padding:24px;box-shadow:var(--sh-1)}
+.post-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.related-card{border:1px solid var(--line-c);border-top:none;border-radius:var(--r-m);padding:20px;box-shadow:var(--sh-1)}
+.related-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.save-btn{border-radius:var(--r-pill);padding:8px 16px;transition:all .18s}
+.save-btn:hover{transform:translateY(-1px)}
+.rules-band{background:var(--tint-1);border-radius:var(--r-l);padding:28px 32px;margin-top:clamp(40px,6vw,64px)}
+.rules-band h2.sec{margin-top:0}
+.cat-head{background:var(--tint-1);border-radius:var(--r-l);padding:28px 32px;margin-top:24px}
+.cat-head h1{font-size:clamp(1.9rem,3.4vw,2.4rem);letter-spacing:-.02em}
+article.post h1{font-size:clamp(1.9rem,3.4vw,2.4rem);letter-spacing:-.02em;line-height:1.15}
+.notice,.example,.source-box,.calc{border-radius:var(--r-m)}
+.calc{box-shadow:var(--sh-1)}
+.faq details{border-radius:var(--r-m)}
+.closing-band{background:linear-gradient(168deg,#5D4037,var(--brand-deep) 65%,#261512);color:#fff;padding:clamp(56px,9vw,88px) 0;margin-top:56px}
+.closing-band h2{color:#fff;font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin:.1em 0 .35em}
+.closing-band p{color:#EFE7E3;max-width:760px}
+.closing-band .fine{color:#D7CCC8;font-size:.9rem}
+.closing-cta{display:inline-block;background:#fff;color:var(--brand-deep);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:var(--r-pill);box-shadow:var(--sh-1);margin-top:10px}
+.closing-cta:hover{transform:translateY(-1px)}
+.site-footer{border-top:none;margin-top:0}
 """
 
 # ---------------------------------------------------------------- posts
@@ -561,6 +598,9 @@ gtag('config', 'G-TK7PWKHGN0');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 {extra}</head>
 """
@@ -677,8 +717,17 @@ def directory_section():
 """
 
 
+CLOSING_BAND = """<section class="closing-band"><div class="wrap">
+  <p class="eyebrow on-deep">Gulf Settlement Wire</p>
+  <h2>Leaving a Gulf job? Get every riyal and dirham you are owed.</h2>
+  <p>Final settlement, end-of-service gratuity, resignation fractions and exit checklists for workers in Saudi Arabia and the UAE \u2014 with the article of law, the maths, and a worked example in every post.</p>
+  <a class="closing-cta" href="/calculators/">Open the gratuity calculators</a>
+  <p class="fine">Information, not legal advice. Everything here is general information about the law as published by official sources \u2014 for a dispute, confirm your position with the labour ministry (HRSD in Saudi Arabia, MOHRE in the UAE) or a qualified lawyer.</p>
+</div></section>
+"""
+
 def footer():
-    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + f"""<footer class="site-footer">
+    return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + CLOSING_BAND + f"""<footer class="site-footer">
   <div class="wrap">
     <p><strong>{SITE}</strong> — final settlement, gratuity and exit rights for Pakistani, Indian and Bangladeshi workers in Saudi Arabia, the UAE and the wider Gulf, explained in plain English by the Wire desk. An independent blog, not a government website and not a law firm.</p>
     <p class="foot-links"><a href="/">Home</a> · <a href="/calculators/">Calculators</a> · <a href="/category/saudi-arabia/">Saudi Arabia</a> · <a href="/category/uae/">UAE</a> · <a href="/category/leaving-the-gulf/">Leaving the Gulf</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/596d6bd3fa5c794d67fee3021fcaa68d" target="_blank" rel="sponsored noopener">Sponsored</a></p>
@@ -774,8 +823,7 @@ def page_home():
     cards = post_grid_with_ad(POSTS)
     extra = blog_schema() + website_schema()
     body = f"""{header("/")}
-<main class="wrap">
-  <section class="hero">
+<section class="hero"><div class="wrap">
     <p class="kicker">The Wire desk · Worker-side, in plain English</p>
     <h1>Leaving a Gulf job? Get every riyal and dirham you are owed.</h1>
     <p class="lede">Gulf Settlement Wire explains final settlement, end-of-service gratuity, resignation fractions and exit checklists for Pakistani, Indian and Bangladeshi workers in Saudi Arabia and the UAE — with the article of law, the maths, and a worked example in every post.</p>
@@ -791,16 +839,18 @@ def page_home():
       <a href="/category/leaving-the-gulf/">Leaving the Gulf →</a>
       <a class="alt" href="/posts/gulf-final-exit-master-checklist/">Start with the master checklist</a>
     </div>
-  </section>
+</div></section>
+<main class="wrap">
+  <p class="eyebrow">Latest posts</p>
   <h2 class="sec">Latest from the Wire</h2>
   {cards}
-  <h2 class="sec">The two rules worth memorising</h2>
+  <div class="rules-band"><p class="eyebrow">Worth memorising</p><h2 class="sec">The two rules worth memorising</h2>
   <div class="plain">
     <p><strong>Saudi Arabia (Article 84):</strong> half a month's wage for each of the first five years, one month's wage for each year after — on your last wage. Resign, and Article 85 pays only a fraction of it until you reach ten years.</p>
     <p><strong>UAE (Article 51):</strong> 21 days of <em>basic</em> salary per year for the first five years, 30 days per year after — and Article 53 gives your employer 14 days from the end of your contract to pay everything. Allowances never count toward UAE gratuity.</p>
     <p>Every post on this site carries its sources and a checked-on date. <strong>Information, not legal advice</strong> — for a live dispute, the labour ministries (HRSD and MOHRE) are the official route.</p>
     <p>This Wire covers the Gulf settlement and gratuity topics it has verified — it does not cover all labour law.</p>
-  </div>
+  </div></div>
 </main>
 <script>
 fetch('/posts.json').then(r=>r.json()).then(posts=>{{

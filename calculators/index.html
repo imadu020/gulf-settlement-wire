@@ -25,6 +25,9 @@ gtag('config', 'G-TK7PWKHGN0');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#795548">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#1a1a1a;background:#fff;line-height:1.65}
@@ -123,6 +126,43 @@ article.post th{background:#795548;color:#fff}
 .ad-label{display:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#666;text-align:center;margin-bottom:6px}
 .ad-slot.filled .ad-label{display:block}
 @media (max-width:760px){.ad-slot.leader-slot{display:none}}
+
+/* === Design Elevation (kit) — #795548 as field; identity hex unchanged === */
+:root{--brand:#795548;--brand-deep:#3E2723;--brand-ink:#5D4037;--tint-1:color-mix(in srgb,var(--brand) 7%,#fff);--tint-2:color-mix(in srgb,var(--brand) 14%,#fff);--line-c:color-mix(in srgb,var(--brand) 18%,#fff);--sh-1:0 1px 2px rgba(62,39,35,.06),0 10px 30px -12px rgba(62,39,35,.18);--sh-2:0 2px 4px rgba(62,39,35,.08),0 24px 48px -16px rgba(62,39,35,.28);--r-s:10px;--r-m:14px;--r-l:20px;--r-pill:999px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16.5px}
+.wrap{max-width:1180px;padding:0 24px}
+h2.sec{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin:clamp(40px,6vw,64px) 0 14px}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--brand-ink);margin:0 0 10px}
+.eyebrow.on-deep{color:#D7CCC8}
+.hero{background:linear-gradient(168deg,#5D4037,var(--brand-deep) 62%,#261512);color:#fff;padding:clamp(56px,8vw,88px) 0 clamp(48px,6vw,64px)}
+.hero h1{color:#fff;font-size:clamp(2.5rem,5.2vw,3.9rem);line-height:1.05;letter-spacing:-.025em;max-width:900px}
+.hero .kicker{color:#D7CCC8;font-size:12px;letter-spacing:.14em}
+.hero p.lede{color:#EFE7E3;font-size:1.2rem;line-height:1.55}
+.hero p.free-line{color:#D7CCC8}
+.hero .search-box input{border:none;border-radius:var(--r-s);box-shadow:var(--sh-2)}
+.hero .quick-links a{background:#fff;color:var(--brand-deep);border-radius:var(--r-pill);box-shadow:var(--sh-1)}
+.hero .quick-links a.alt{background:transparent;color:#fff;border:2px solid #fff}
+.post-card{border:1px solid var(--line-c);border-radius:var(--r-m);padding:24px;box-shadow:var(--sh-1)}
+.post-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.related-card{border:1px solid var(--line-c);border-top:none;border-radius:var(--r-m);padding:20px;box-shadow:var(--sh-1)}
+.related-card:hover{border-color:var(--brand);box-shadow:var(--sh-2)}
+.save-btn{border-radius:var(--r-pill);padding:8px 16px;transition:all .18s}
+.save-btn:hover{transform:translateY(-1px)}
+.rules-band{background:var(--tint-1);border-radius:var(--r-l);padding:28px 32px;margin-top:clamp(40px,6vw,64px)}
+.rules-band h2.sec{margin-top:0}
+.cat-head{background:var(--tint-1);border-radius:var(--r-l);padding:28px 32px;margin-top:24px}
+.cat-head h1{font-size:clamp(1.9rem,3.4vw,2.4rem);letter-spacing:-.02em}
+article.post h1{font-size:clamp(1.9rem,3.4vw,2.4rem);letter-spacing:-.02em;line-height:1.15}
+.notice,.example,.source-box,.calc{border-radius:var(--r-m)}
+.calc{box-shadow:var(--sh-1)}
+.faq details{border-radius:var(--r-m)}
+.closing-band{background:linear-gradient(168deg,#5D4037,var(--brand-deep) 65%,#261512);color:#fff;padding:clamp(56px,9vw,88px) 0;margin-top:56px}
+.closing-band h2{color:#fff;font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin:.1em 0 .35em}
+.closing-band p{color:#EFE7E3;max-width:760px}
+.closing-band .fine{color:#D7CCC8;font-size:.9rem}
+.closing-cta{display:inline-block;background:#fff;color:var(--brand-deep);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:var(--r-pill);box-shadow:var(--sh-1);margin-top:10px}
+.closing-cta:hover{transform:translateY(-1px)}
+.site-footer{border-top:none;margin-top:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Gratuity calculators \u2014 Gulf Settlement Wire", "description": "Free in-browser gratuity calculators: Saudi end-of-service award under Articles 84\u201385 (with the resignation fractions) and UAE gratuity under Article 51 on basic salary only. No sign-up, nothing you type leaves your browser.", "url": "https://gulf-settlement-wire.pages.dev/calculators/", "isPartOf": {"@type": "WebSite", "name": "Gulf Settlement Wire", "url": "https://gulf-settlement-wire.pages.dev/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the Saudi end-of-service award calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Under Article 84 of the Saudi Labour Law: half a month's last wage for each of the first five years of service, one full month's wage for each year after that, with part of a year paid in proportion. 'Wage' means the actual wage \u2014 basic pay plus fixed allowances \u2014 not basic salary alone."}}, {"@type": "Question", "name": "How much do I get if I resign in Saudi Arabia?", "acceptedAnswer": {"@type": "Answer", "text": "Article 85 applies a fraction to your Article 84 award: nothing under 2 years of service, one-third from 2 years up to and including 5 years, two-thirds after 5 years and under 10 years, and the full award at 10 years or more."}}, {"@type": "Question", "name": "How is UAE gratuity calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Under Article 51 of Federal Decree-Law No. 33 of 2021: 21 days of BASIC salary for each of the first five years and 30 days of basic salary for each year after, using a daily rate of monthly basic salary divided by 30. Allowances never count, you must complete one year of service, and the total is capped at two years' wage."}}, {"@type": "Question", "name": "Does resigning reduce my UAE gratuity?", "acceptedAnswer": {"@type": "Answer", "text": "No. Since Federal Decree-Law No. 33 of 2021 took effect on 2 February 2022, resigning no longer reduces UAE gratuity. The old resignation fractions were abolished; the amount depends on your basic salary and length of service only."}}, {"@type": "Question", "name": "How long does my employer have to pay my final settlement?", "acceptedAnswer": {"@type": "Answer", "text": "In the UAE, Article 53 gives the employer 14 days from the end of the contract to pay all wages and entitlements. In Saudi Arabia, Article 88 allows one week from the end of the contract \u2014 two weeks if you were the one who ended the contract."}}, {"@type": "Question", "name": "What notice period applies when I leave a Gulf job?", "acceptedAnswer": {"@type": "Answer", "text": "In Saudi Arabia, on an open-ended contract, the worker gives at least 30 days' written notice and the employer at least 60 days (monthly-paid workers), under Article 75. In the UAE, Article 43 sets the notice period in your contract at between 30 and 90 days. In both countries, the side that skips notice pays the other the wage for the period not served."}}, {"@type": "Question", "name": "Is unused annual leave paid in my final settlement?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Saudi Arabia, Article 111 pays for leave days earned but not taken, plus a proportional share for part of a year, on your actual wage. In the UAE, Article 29 pays for untaken accrued leave in proportion, calculated on your basic wage."}}]}</script>
@@ -230,6 +270,13 @@ saudiCalc(); uaeCalc();
     <h2 class="sec">Related sites</h2>
     <div class="related-grid"><a class="related-card" href="https://work-abroad-finder.pages.dev"><span class="related-name">Work-Abroad Finder</span><span class="related-desc">Official work-abroad schemes matched to your passport and age</span></a><a class="related-card" href="https://uae-fines-hub.pages.dev"><span class="related-name">UAE Fines Hub</span><span class="related-desc">UAE visa status, overstay fines and exit rules in plain words</span></a><a class="related-card" href="https://pakcalc.pages.dev"><span class="related-name">PakCalc</span><span class="related-desc">Pakistan income tax and salary calculators for 2026-27</span></a></div>
   </section>
+<section class="closing-band"><div class="wrap">
+  <p class="eyebrow on-deep">Gulf Settlement Wire</p>
+  <h2>Leaving a Gulf job? Get every riyal and dirham you are owed.</h2>
+  <p>Final settlement, end-of-service gratuity, resignation fractions and exit checklists for workers in Saudi Arabia and the UAE — with the article of law, the maths, and a worked example in every post.</p>
+  <a class="closing-cta" href="/calculators/">Open the gratuity calculators</a>
+  <p class="fine">Information, not legal advice. Everything here is general information about the law as published by official sources — for a dispute, confirm your position with the labour ministry (HRSD in Saudi Arabia, MOHRE in the UAE) or a qualified lawyer.</p>
+</div></section>
 <footer class="site-footer">
   <div class="wrap">
     <p><strong>Gulf Settlement Wire</strong> — final settlement, gratuity and exit rights for Pakistani, Indian and Bangladeshi workers in Saudi Arabia, the UAE and the wider Gulf, explained in plain English by the Wire desk. An independent blog, not a government website and not a law firm.</p>
