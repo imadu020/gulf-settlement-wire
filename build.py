@@ -16,9 +16,7 @@ INDEXNOW_KEY = "cd28c708ed2e01fb2404d06555c00c87"
 ACCENT = "#795548"
 SITE = "Gulf Settlement Wire"
 
-LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
-        '<path d="M14 12 L26 52 L32 30 L38 52 L50 12" stroke="#fff" stroke-width="7" '
-        'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+LOGO = ('<img class="logo-img" src="/logo.svg" alt="" width="38" height="38">')
 
 NAV = [("/", "Home"), ("/calculators/", "Calculators"), ("/category/saudi-arabia/", "Saudi Arabia"),
        ("/category/uae/", "UAE"), ("/category/leaving-the-gulf/", "Leaving the Gulf"),
@@ -38,7 +36,7 @@ a{color:#795548}
 .site-header{background:#795548;color:#fff}
 .header-in{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:14px 20px}
 .logo{color:#fff;text-decoration:none;font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:10px}
-.logo-mark{background:#5D4037;border-radius:8px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center}
+.logo-img{border-radius:8px;display:block;flex:none}
 .main-nav{display:flex;gap:18px;flex-wrap:wrap}
 .main-nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
 .main-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
@@ -597,7 +595,12 @@ gtag('config', 'G-TK7PWKHGN0');
 <meta property="og:image" content="{BASE}/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{ACCENT}">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -611,7 +614,7 @@ def header(current=""):
     return f"""<body>
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="logo" href="/"><span class="logo-mark">{LOGO}</span>{SITE}</a>
+    <a class="logo" href="/">{LOGO}{SITE}</a>
     <nav class="main-nav" aria-label="Main">{links}</nav>
   </div>
 </header>
@@ -1117,9 +1120,11 @@ def page_404():
     return head(title, desc, "/404.html", noindex=True) + body + footer()
 
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-           '<rect width="64" height="64" rx="12" fill="#795548"/>'
-           '<path d="M14 12 L26 52 L32 30 L38 52 L50 12" stroke="#ffffff" stroke-width="7" '
-           'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+           '<rect width="64" height="64" rx="14" fill="#795548"/>'
+           '<path d="M32 8a13 13 0 0 1 13 13c0 9-13 24-13 24S19 30 19 21a13 13 0 0 1 13-13Z" fill="#ffffff"/>'
+           '<circle cx="32" cy="21" r="6" fill="#795548"/>'
+           '<path d="M8 52 Q20 46 32 52 Q44 58 56 52" stroke="#ffffff" stroke-width="5" '
+           'fill="none" stroke-linecap="round"/></svg>')
 
 # ---------------------------------------------------------------- main
 def write(path, content):
@@ -1147,6 +1152,7 @@ def main():
               "category": CATEGORIES[p["category"]][0], "law": p["law"]} for p in POSTS]
     write("posts.json", json.dumps(index, indent=1))
     write("favicon.svg", FAVICON)
+    write("logo.svg", FAVICON)
     items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>{DATE}</lastmod></url>\n' for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
