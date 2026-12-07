@@ -58,6 +58,14 @@ h2.sec{font-size:1.45rem;margin:34px 0 14px}
 .post-card h3{margin:8px 0;font-size:1.12rem;line-height:1.35}
 .post-card p{margin:0 0 10px;font-size:.95rem}
 .post-card .meta{font-size:.82rem;color:#666}
+.post-card a.card-link{text-decoration:none;color:#1a1a1a;display:block}
+.save-btn{margin-top:12px;background:#fff;color:#795548;border:2px solid #795548;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.88rem;cursor:pointer}
+.save-btn:hover{background:#faf6f3}
+.save-btn.is-saved{background:#795548;color:#fff}
+.save-btn-article{margin:4px 0 10px}
+.hero p.free-line{font-weight:700;color:#795548;margin:0 0 14px}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:10px}
+.saved-empty{max-width:720px;font-size:1.05rem}
 article.post{max-width:760px}
 article.post h1{font-size:1.9rem;line-height:1.25;margin:10px 0}
 article.post h2{font-size:1.3rem;margin:28px 0 10px}
@@ -122,7 +130,7 @@ article.post th{background:#795548;color:#fff}
 <header class="site-header">
   <div class="wrap header-in">
     <a class="logo" href="/"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 12 L26 52 L32 30 L38 52 L50 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gulf Settlement Wire</a>
-    <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/calculators/">Calculators</a><a href="/category/saudi-arabia/">Saudi Arabia</a><a href="/category/uae/">UAE</a><a href="/category/leaving-the-gulf/">Leaving the Gulf</a><a href="/about/">About</a></nav>
+    <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/calculators/">Calculators</a><a href="/category/saudi-arabia/">Saudi Arabia</a><a href="/category/uae/">UAE</a><a href="/category/leaving-the-gulf/">Leaving the Gulf</a><a href="/about/">About</a><a href="/saved/">Saved</a></nav>
   </div>
 </header>
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
@@ -132,11 +140,14 @@ article.post th{background:#795548;color:#fff}
     <p class="kicker">Saudi Arabia · Saudi Labour Law, Article 85</p>
     <h1>Resigning in Saudi at 2, 5 and 10 years: nothing, a third, two-thirds, or all of it</h1>
     <p class="meta">By the Wire desk · Checked on 5 December 2026 · 6 min read</p>
+    <button type="button" class="save-btn save-btn-article" data-save-btn data-slug="resigning-in-saudi-arabia-article-85-fractions" data-title="Resigning in Saudi at 2, 5 and 10 years: nothing, a third, two-thirds, or all of it" data-url="/posts/resigning-in-saudi-arabia-article-85-fractions/" data-category="Saudi Arabia" aria-pressed="false">Save</button>
     <div class="notice"><strong>Information, not legal advice.</strong> This post explains the published law in plain English. Your contract and your facts decide your case — for a dispute, use the official channels named in the source box below.</div>
     
 <p>Resigning feels like a personal decision. In Saudi Arabia it is also a financial one, because the date you hand in your resignation decides what fraction of your end-of-service award you keep. Article 85 of the Saudi Labour Law sets the fractions, and the steps between them are steep: resign a few weeks too early and you can lose a third of everything you built up. This post sets out the bands, works the numbers, and flags the boundary that catches the most people.</p>
 <h2>The Article 85 fractions</h2>
 <p>First, work out your full award under Article 84 — half a month's last wage for each of the first five years, one month's wage for each year after (see our <a href="/posts/saudi-end-of-service-award-worked-example/">worked example of the Article 84 award</a>). Then, if the job ends because you resigned, Article 85 applies this fraction to it:</p>
+<div class="ad-slot" data-slot="in-content"></div>
+
 <table>
 <tr><th>Continuous service when you resign</th><th>You receive</th></tr>
 <tr><td>Less than 2 years</td><td>Nothing</td></tr>
@@ -174,7 +185,7 @@ article.post th{background:#795548;color:#fff}
   </article>
   <section class="related">
     <h2 class="sec">More from the Wire</h2>
-    <div class="post-grid"><a class="post-card" href="/posts/saudi-end-of-service-award-worked-example/"><span class="cat">Saudi Arabia</span><h3>Saudi end-of-service award: half a month, then a full month — a worked example</h3><p>Saudi Labour Law Article 84: half a month's wage for each of the first five years, a full month for every year after. A worked example on an illustrative SAR 2,000 wage, step by step.</p><span class="meta">Saudi Labour Law, Article 84 · 6 min read</span></a><a class="post-card" href="/posts/uae-gratuity-basic-salary-only/"><span class="cat">UAE</span><h3>UAE gratuity is on basic salary only: why total-salary maths is wrong</h3><p>UAE Federal Decree-Law 33/2021 Article 51: gratuity is 21 days of BASIC salary per year for the first five years and 30 days after — allowances never count. Worked example showing why total-salary maths doubles the answer.</p><span class="meta">UAE Federal Decree-Law No. 33 of 2021, Article 51 · 6 min read</span></a><a class="post-card" href="/posts/uae-final-dues-14-days-late/"><span class="cat">UAE</span><h3>Final dues within 14 days (UAE): what to do when they are late</h3><p>UAE Federal Decree-Law 33/2021 Article 53: your employer must pay all wages and end-of-service entitlements within 14 days of the contract ending. What counts as final dues, and the steps to take when day 14 passes.</p><span class="meta">UAE Federal Decree-Law No. 33 of 2021, Article 53 · 6 min read</span></a></div>
+    <div class="post-grid"><div class="post-card"><a class="card-link" href="/posts/saudi-end-of-service-award-worked-example/"><span class="cat">Saudi Arabia</span><h3>Saudi end-of-service award: half a month, then a full month — a worked example</h3><p>Saudi Labour Law Article 84: half a month's wage for each of the first five years, a full month for every year after. A worked example on an illustrative SAR 2,000 wage, step by step.</p><span class="meta">Saudi Labour Law, Article 84 · 6 min read</span></a><button type="button" class="save-btn" data-save-btn data-slug="saudi-end-of-service-award-worked-example" data-title="Saudi end-of-service award: half a month, then a full month — a worked example" data-url="/posts/saudi-end-of-service-award-worked-example/" data-category="Saudi Arabia" aria-pressed="false">Save</button></div><div class="post-card"><a class="card-link" href="/posts/uae-gratuity-basic-salary-only/"><span class="cat">UAE</span><h3>UAE gratuity is on basic salary only: why total-salary maths is wrong</h3><p>UAE Federal Decree-Law 33/2021 Article 51: gratuity is 21 days of BASIC salary per year for the first five years and 30 days after — allowances never count. Worked example showing why total-salary maths doubles the answer.</p><span class="meta">UAE Federal Decree-Law No. 33 of 2021, Article 51 · 6 min read</span></a><button type="button" class="save-btn" data-save-btn data-slug="uae-gratuity-basic-salary-only" data-title="UAE gratuity is on basic salary only: why total-salary maths is wrong" data-url="/posts/uae-gratuity-basic-salary-only/" data-category="UAE" aria-pressed="false">Save</button></div><div class="post-card"><a class="card-link" href="/posts/uae-final-dues-14-days-late/"><span class="cat">UAE</span><h3>Final dues within 14 days (UAE): what to do when they are late</h3><p>UAE Federal Decree-Law 33/2021 Article 53: your employer must pay all wages and end-of-service entitlements within 14 days of the contract ending. What counts as final dues, and the steps to take when day 14 passes.</p><span class="meta">UAE Federal Decree-Law No. 33 of 2021, Article 53 · 6 min read</span></a><button type="button" class="save-btn" data-save-btn data-slug="uae-final-dues-14-days-late" data-title="Final dues within 14 days (UAE): what to do when they are late" data-url="/posts/uae-final-dues-14-days-late/" data-category="UAE" aria-pressed="false">Save</button></div></div>
   </section>
 </main>
 <div class="ad-slot" data-slot="page-bottom"></div>
@@ -190,5 +201,6 @@ article.post th{background:#795548;color:#fff}
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/saved.js" defer></script>
 </body>
 </html>

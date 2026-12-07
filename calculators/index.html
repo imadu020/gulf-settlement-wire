@@ -58,6 +58,14 @@ h2.sec{font-size:1.45rem;margin:34px 0 14px}
 .post-card h3{margin:8px 0;font-size:1.12rem;line-height:1.35}
 .post-card p{margin:0 0 10px;font-size:.95rem}
 .post-card .meta{font-size:.82rem;color:#666}
+.post-card a.card-link{text-decoration:none;color:#1a1a1a;display:block}
+.save-btn{margin-top:12px;background:#fff;color:#795548;border:2px solid #795548;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.88rem;cursor:pointer}
+.save-btn:hover{background:#faf6f3}
+.save-btn.is-saved{background:#795548;color:#fff}
+.save-btn-article{margin:4px 0 10px}
+.hero p.free-line{font-weight:700;color:#795548;margin:0 0 14px}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:10px}
+.saved-empty{max-width:720px;font-size:1.05rem}
 article.post{max-width:760px}
 article.post h1{font-size:1.9rem;line-height:1.25;margin:10px 0}
 article.post h2{font-size:1.3rem;margin:28px 0 10px}
@@ -123,7 +131,7 @@ article.post th{background:#795548;color:#fff}
 <header class="site-header">
   <div class="wrap header-in">
     <a class="logo" href="/"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 12 L26 52 L32 30 L38 52 L50 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Gulf Settlement Wire</a>
-    <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/calculators/" aria-current="page">Calculators</a><a href="/category/saudi-arabia/">Saudi Arabia</a><a href="/category/uae/">UAE</a><a href="/category/leaving-the-gulf/">Leaving the Gulf</a><a href="/about/">About</a></nav>
+    <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/calculators/" aria-current="page">Calculators</a><a href="/category/saudi-arabia/">Saudi Arabia</a><a href="/category/uae/">UAE</a><a href="/category/leaving-the-gulf/">Leaving the Gulf</a><a href="/about/">About</a><a href="/saved/">Saved</a></nav>
   </div>
 </header>
 <div class="ad-slot leader-slot" data-slot="page-top"></div>
@@ -230,5 +238,6 @@ saudiCalc(); uaeCalc();
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/saved.js" defer></script>
 </body>
 </html>

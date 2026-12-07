@@ -4,6 +4,7 @@
 window.ADS_CONFIG = {
   slots: {
     "page-top": "<script>atOptions={'key':'d7efeacaa437f87a54b8346e24cb149d','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/d7efeacaa437f87a54b8346e24cb149d/invoke.js\"></script>",
+    "in-content": "<script>atOptions={'key':'d7efeacaa437f87a54b8346e24cb149d','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/d7efeacaa437f87a54b8346e24cb149d/invoke.js\"></script>",
     "page-bottom": "<script>atOptions={'key':'d7efeacaa437f87a54b8346e24cb149d','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/d7efeacaa437f87a54b8346e24cb149d/invoke.js\"></script><script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/d7efeacaa437f87a54b8346e24cb149d/invoke.js\"></script><div id=\"container-d7efeacaa437f87a54b8346e24cb149d\"></div>"
   }
 };

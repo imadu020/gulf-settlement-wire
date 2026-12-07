@@ -6,7 +6,7 @@ PLAIN RULES: worker-side, plain English. Every page carries "Information, not
 legal advice". Every post cites the article of law it rests on and an official
 source box. Worked examples use clearly-labelled illustrative wages only —
 never a real person's case."""
-import json, os
+import json, os, html as _html
 
 BASE = "https://gulf-settlement-wire.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -22,7 +22,7 @@ LOGO = ('<svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">'
 
 NAV = [("/", "Home"), ("/calculators/", "Calculators"), ("/category/saudi-arabia/", "Saudi Arabia"),
        ("/category/uae/", "UAE"), ("/category/leaving-the-gulf/", "Leaving the Gulf"),
-       ("/about/", "About")]
+       ("/about/", "About"), ("/saved/", "Saved")]
 
 CATEGORIES = {
     "saudi-arabia": ("Saudi Arabia", "End-of-service awards, resignation fractions and worker rights under the Saudi Labour Law — the articles, the maths and the worked examples."),
@@ -63,6 +63,14 @@ h2.sec{font-size:1.45rem;margin:34px 0 14px}
 .post-card h3{margin:8px 0;font-size:1.12rem;line-height:1.35}
 .post-card p{margin:0 0 10px;font-size:.95rem}
 .post-card .meta{font-size:.82rem;color:#666}
+.post-card a.card-link{text-decoration:none;color:#1a1a1a;display:block}
+.save-btn{margin-top:12px;background:#fff;color:#795548;border:2px solid #795548;border-radius:8px;padding:7px 14px;font-weight:700;font-size:.88rem;cursor:pointer}
+.save-btn:hover{background:#faf6f3}
+.save-btn.is-saved{background:#795548;color:#fff}
+.save-btn-article{margin:4px 0 10px}
+.hero p.free-line{font-weight:700;color:#795548;margin:0 0 14px}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:10px}
+.saved-empty{max-width:720px;font-size:1.05rem}
 article.post{max-width:760px}
 article.post h1{font-size:1.9rem;line-height:1.25;margin:10px 0}
 article.post h2{font-size:1.3rem;margin:28px 0 10px}
@@ -678,6 +686,7 @@ def footer():
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/saved.js" defer></script>
 </body>
 </html>
 """
@@ -717,15 +726,52 @@ def web_schema(name, desc, path):
             "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE + "/"}}
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
+def save_button(p, extra_class=""):
+    slug = _html.escape(p["slug"], quote=True)
+    title = _html.escape(p["title"], quote=True)
+    cat = _html.escape(CATEGORIES[p["category"]][0], quote=True)
+    cls = ("save-btn " + extra_class).strip()
+    return (f'<button type="button" class="{cls}" data-save-btn '
+            f'data-slug="{slug}" data-title="{title}" '
+            f'data-url="/posts/{p["slug"]}/" data-category="{cat}" '
+            f'aria-pressed="false">Save</button>')
+
 def post_card(p):
-    return (f'<a class="post-card" href="/posts/{p["slug"]}/">'
+    return (f'<div class="post-card">'
+            f'<a class="card-link" href="/posts/{p["slug"]}/">'
             f'<span class="cat">{CATEGORIES[p["category"]][0]}</span>'
             f'<h3>{p["title"]}</h3><p>{p["desc"]}</p>'
-            f'<span class="meta">{p["law"]} · {p["read"]}</span></a>')
+            f'<span class="meta">{p["law"]} · {p["read"]}</span></a>'
+            f'{save_button(p)}</div>')
+
+IN_CONTENT_AD = '<div class="ad-slot" data-slot="in-content"></div>'
+
+def post_grid_with_ad(posts):
+    """Listing grid with the in-content ad placed after the first 3 cards."""
+    first = "".join(post_card(p) for p in posts[:3])
+    rest = "".join(post_card(p) for p in posts[3:])
+    out = f'<div class="post-grid">{first}</div>\n  {IN_CONTENT_AD}'
+    if rest:
+        out += f'\n  <div class="post-grid">{rest}</div>'
+    return out
+
+def insert_in_content(body):
+    """Insert the in-content ad after roughly the 2nd content block (2nd </p>)."""
+    idx = -1
+    pos = 0
+    for _ in range(2):
+        nxt = body.find("</p>", pos)
+        if nxt == -1:
+            break
+        idx = nxt + len("</p>")
+        pos = idx
+    if idx == -1:
+        return body + "\n" + IN_CONTENT_AD + "\n"
+    return body[:idx] + "\n" + IN_CONTENT_AD + "\n" + body[idx:]
 
 # ---------------------------------------------------------------- pages
 def page_home():
-    cards = "".join(post_card(p) for p in POSTS)
+    cards = post_grid_with_ad(POSTS)
     extra = blog_schema() + website_schema()
     body = f"""{header("/")}
 <main class="wrap">
@@ -733,6 +779,7 @@ def page_home():
     <p class="kicker">The Wire desk · Worker-side, in plain English</p>
     <h1>Leaving a Gulf job? Get every riyal and dirham you are owed.</h1>
     <p class="lede">Gulf Settlement Wire explains final settlement, end-of-service gratuity, resignation fractions and exit checklists for Pakistani, Indian and Bangladeshi workers in Saudi Arabia and the UAE — with the article of law, the maths, and a worked example in every post.</p>
+    <p class="free-line">{len(POSTS)} in-depth posts · free to read · no sign-up</p>
     <div class="search-box">
       <input type="search" id="q" placeholder="Search the Wire — try &quot;resigning&quot;, &quot;basic salary&quot;, &quot;passport&quot;…" aria-label="Search posts">
     </div>
@@ -746,12 +793,13 @@ def page_home():
     </div>
   </section>
   <h2 class="sec">Latest from the Wire</h2>
-  <div class="post-grid">{cards}</div>
+  {cards}
   <h2 class="sec">The two rules worth memorising</h2>
   <div class="plain">
     <p><strong>Saudi Arabia (Article 84):</strong> half a month's wage for each of the first five years, one month's wage for each year after — on your last wage. Resign, and Article 85 pays only a fraction of it until you reach ten years.</p>
     <p><strong>UAE (Article 51):</strong> 21 days of <em>basic</em> salary per year for the first five years, 30 days per year after — and Article 53 gives your employer 14 days from the end of your contract to pay everything. Allowances never count toward UAE gratuity.</p>
     <p>Every post on this site carries its sources and a checked-on date. <strong>Information, not legal advice</strong> — for a live dispute, the labour ministries (HRSD and MOHRE) are the official route.</p>
+    <p>This Wire covers the Gulf settlement and gratuity topics it has verified — it does not cover all labour law.</p>
   </div>
 </main>
 <script>
@@ -898,14 +946,16 @@ def page_post(p):
     srcs = "".join(f"<li>{s}</li>" for s in p["sources"])
     others = [x for x in POSTS if x["slug"] != p["slug"]][:3]
     rel = "".join(post_card(x) for x in others)
+    article_body = insert_in_content(p["body"])
     body = f"""{header()}
 <main class="wrap">
   <article class="post">
     <p class="kicker">{CATEGORIES[p['category']][0]} · {p['law']}</p>
     <h1>{p['title']}</h1>
     <p class="meta">By the Wire desk · Checked on {CHECKED} · {p['read']}</p>
+    {save_button(p, "save-btn-article")}
     {NOTICE}
-    {p['body']}
+    {article_body}
     <div class="source-box">
       <h2>Sources — checked on {CHECKED}</h2>
       <ul>{srcs}</ul>
@@ -923,7 +973,7 @@ def page_post(p):
 def page_category(slug):
     name, blurb = CATEGORIES[slug]
     posts = [p for p in POSTS if p["category"] == slug]
-    cards = "".join(post_card(p) for p in posts)
+    cards = post_grid_with_ad(posts)
     desc = f"{name} on {SITE}: {blurb}"
     body = f"""{header(f'/category/{slug}/')}
 <main class="wrap">
@@ -932,12 +982,27 @@ def page_category(slug):
     <h1>{name}</h1>
     <p class="lede" style="max-width:720px">{blurb}</p>
   </section>
-  <div class="post-grid">{cards}</div>
+  {cards}
   <div class="plain"><p><strong>Information, not legal advice.</strong> Posts in this category cite the governing article of law and official sources, checked on {CHECKED}.</p></div>
 </main>
 """
     return head(f"{name} — {SITE}", desc, f"/category/{slug}/",
                 web_schema(f"{name} — {SITE}", desc, f"/category/{slug}/")) + body + footer()
+
+def page_saved():
+    desc = f"Your saved articles on {SITE} — posts you bookmarked on this device, kept in your browser only."
+    body = f"""{header("/saved/")}
+<main class="wrap">
+  <section class="cat-head">
+    <p class="kicker">Your reading list</p>
+    <h1>Saved articles</h1>
+    <p class="lede" style="max-width:720px">Articles you save are stored only on this device, in your browser — no account, nothing sent anywhere.</p>
+  </section>
+  <div id="saved-list"><p class="saved-empty">You haven't saved anything yet — tap Save on any post.</p></div>
+</main>
+"""
+    return head(f"Saved articles — {SITE}", desc, "/saved/",
+                web_schema(f"Saved articles — {SITE}", desc, "/saved/")) + body + footer()
 
 def page_about():
     desc = f"About {SITE}: a worker-side blog explaining Gulf final settlement and gratuity law in plain English, with the article of law cited in every post."
@@ -1024,6 +1089,7 @@ def main():
         emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
     for slug in CATEGORIES:
         emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
+    emit("saved/index.html", page_saved(), "/saved/")
     emit("about/index.html", page_about(), "/about/")
     emit("privacy/index.html", page_privacy(), "/privacy/")
     write("404.html", page_404())
