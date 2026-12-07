@@ -163,6 +163,18 @@ article.post h1{font-size:clamp(1.9rem,3.4vw,2.4rem);letter-spacing:-.02em;line-
 .closing-cta{display:inline-block;background:#fff;color:var(--brand-deep);font-weight:700;text-decoration:none;padding:13px 26px;border-radius:var(--r-pill);box-shadow:var(--sh-1);margin-top:10px}
 .closing-cta:hover{transform:translateY(-1px)}
 .site-footer{border-top:none;margin-top:0}
+
+/* === Pass 2 refinement (8 Dec) — focus/selection/motion, form font, card motion === */
+::selection{background:var(--tint-2);color:var(--brand-ink)}
+:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px;border-radius:4px}
+.site-header :focus-visible,.hero :focus-visible,.closing-band :focus-visible{outline-color:#fff}
+button,input,select,textarea{font:inherit}
+h1,h2.sec,.closing-band h2{text-wrap:balance}
+.post-card,.related-card{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+.post-card:hover,.related-card:hover{transform:translateY(-1px)}
+.calc .result .big,.post-card .meta,article.post .meta{font-variant-numeric:tabular-nums}
+@media (max-width:640px){article.post table{display:block;overflow-x:auto}article.post th,article.post td{padding:7px 8px;font-size:.9rem}.calc{padding:18px}.rules-band,.cat-head{padding:22px 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.post-card:hover,.related-card:hover,.save-btn:hover,.closing-cta:hover{transform:none}}
 """
 
 # ---------------------------------------------------------------- posts
