@@ -578,7 +578,26 @@ POSTS = [
 POST = {p["slug"]: p for p in POSTS}
 
 # ---------------------------------------------------------------- templates
+# --- 11 Dec 2026 review: SEO titles (<=60) + description range guard ---
+SEO_TITLES_11DEC = {'/': 'Gulf Settlement Wire — Gratuity & Exit Rights', '/calculators/': 'Saudi & UAE Gratuity Calculators — Gulf Wire', '/posts/gulf-final-exit-master-checklist/': 'Gulf Final-Exit Master Checklist', '/posts/notice-period-pay-saudi-uae-who-owes-whom/': 'Notice Pay in Saudi & UAE: Who Owes Whom', '/posts/resigning-in-saudi-arabia-article-85-fractions/': 'Resigning in Saudi: Article 85 Fractions', '/posts/saudi-employer-keeping-passport-fine/': 'Saudi Employer Keeping Passport: SAR 5,000 Fine', '/posts/saudi-end-of-service-award-worked-example/': 'Saudi End-of-Service Award: Worked Example', '/posts/saudi-final-settlement-deadline-article-88/': 'Saudi Final Settlement Deadline: Article 88', '/posts/uae-final-dues-14-days-late/': 'UAE Final Dues in 14 Days: If They Are Late', '/posts/uae-gratuity-basic-salary-only/': 'UAE Gratuity on Basic Salary Only, Explained', '/posts/unused-leave-pay-final-settlement/': 'Unused Leave Pay: Saudi & UAE Final Settlement'}
+SEO_DESCS_11DEC = {}
+SEO_PAD_11DEC = ' The governing article of law and a worked example are printed in every post.'
+def _seo_fix_11dec(title, desc, path):
+    title = SEO_TITLES_11DEC.get(path, title)
+    desc = SEO_DESCS_11DEC.get(path, desc)
+    desc = desc.replace("...", ".").strip()
+    if len(desc) > 160:
+        cut = desc[:158]
+        desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+    while len(desc) < 140:
+        desc = desc.rstrip(".") + "." + SEO_PAD_11DEC
+        if len(desc) > 160:
+            cut = desc[:158]; desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+            break
+    return title, desc
+
 def head(title, desc, path, extra="", noindex=False):
+    title, desc = _seo_fix_11dec(title, desc, path)
     robots = "noindex, follow" if noindex else "index, follow"
     canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     return f"""<!DOCTYPE html>
@@ -745,7 +764,7 @@ def footer():
     return '<div class="ad-slot" data-slot="page-bottom"></div>\n' + related_sites() + CLOSING_BAND + f"""<footer class="site-footer">
   <div class="wrap">
     <p><strong>{SITE}</strong> — final settlement, gratuity and exit rights for Pakistani, Indian and Bangladeshi workers in Saudi Arabia, the UAE and the wider Gulf, explained in plain English by the Wire desk. An independent blog, not a government website and not a law firm.</p>
-    <p class="foot-links"><a href="/">Home</a> · <a href="/calculators/">Calculators</a> · <a href="/category/saudi-arabia/">Saudi Arabia</a> · <a href="/category/uae/">UAE</a> · <a href="/category/leaving-the-gulf/">Leaving the Gulf</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a> · <a href="https://araplhn.org/4/596d6bd3fa5c794d67fee3021fcaa68d" target="_blank" rel="sponsored noopener">Sponsored</a></p>
+    <p class="foot-links"><a href="/">Home</a> · <a href="/calculators/">Calculators</a> · <a href="/category/saudi-arabia/">Saudi Arabia</a> · <a href="/category/uae/">UAE</a> · <a href="/category/leaving-the-gulf/">Leaving the Gulf</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
     <p class="foot-note"><strong>Information, not legal advice.</strong> Everything on this site is general information about the law as published by official sources, checked on {CHECKED}. It is not legal advice for your situation. For a dispute or a large amount of money, confirm your position with the labour ministry (HRSD in Saudi Arabia, MOHRE in the UAE) or a qualified lawyer.</p>
   </div>
 </footer>
@@ -910,8 +929,8 @@ CALC_JS = """
 <script>
 function fmt(n, cur){ return cur + ' ' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
 function saudiCalc(){
-  var wage = parseFloat(document.getElementById('sa-wage').value) || 0;
-  var yrs = (parseFloat(document.getElementById('sa-years').value) || 0) + (parseFloat(document.getElementById('sa-months').value) || 0) / 12;
+  var wage = Math.max(parseFloat(document.getElementById('sa-wage').value) || 0, 0);
+  var yrs = Math.max(parseFloat(document.getElementById('sa-years').value) || 0, 0) + Math.min(Math.max(parseFloat(document.getElementById('sa-months').value) || 0, 0), 11) / 12;
   var mode = document.getElementById('sa-mode').value;
   var first = Math.min(yrs, 5), rest = Math.max(yrs - 5, 0);
   var full = wage * 0.5 * first + wage * rest;
@@ -930,8 +949,8 @@ function saudiCalc(){
     '<p class="big">Your award: ' + fmt(full * frac, 'SAR') + '</p>';
 }
 function uaeCalc(){
-  var basic = parseFloat(document.getElementById('ua-basic').value) || 0;
-  var yrs = (parseFloat(document.getElementById('ua-years').value) || 0) + (parseFloat(document.getElementById('ua-months').value) || 0) / 12;
+  var basic = Math.max(parseFloat(document.getElementById('ua-basic').value) || 0, 0);
+  var yrs = Math.max(parseFloat(document.getElementById('ua-years').value) || 0, 0) + Math.min(Math.max(parseFloat(document.getElementById('ua-months').value) || 0, 0), 11) / 12;
   var out = document.getElementById('ua-out');
   if (yrs < 1){
     out.innerHTML = '<p>Under one year of continuous service, no gratuity is due yet under Article 51.</p><p class="big">Your gratuity: ' + fmt(0, 'AED') + '</p>';
@@ -1008,7 +1027,11 @@ def page_calculators():
     return head(f"Gratuity calculators: Saudi Arabia & UAE — {SITE}", desc, "/calculators/", extra) + body + footer()
 
 def page_post(p):
-    srcs = "".join(f"<li>{s}</li>" for s in p["sources"])
+    import re as _re
+    def _lk(s):
+        return _re.sub(r"\b(hrsd\.gov\.sa|mohre\.gov\.ae|u\.ae|ilo\.org|qiwa\.sa|beoe\.gov\.pk)\b",
+                       r'<a href="https://\1" target="_blank" rel="noopener">\1</a>', s)
+    srcs = "".join(f"<li>{_lk(s)}</li>" for s in p["sources"])
     others = [x for x in POSTS if x["slug"] != p["slug"]][:3]
     rel = "".join(post_card(x) for x in others)
     article_body = insert_in_content(p["body"])
