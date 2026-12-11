@@ -585,19 +585,43 @@ SEO_PAD_11DEC = ' The governing article of law and a worked example are printed 
 def _seo_fix_11dec(title, desc, path):
     title = SEO_TITLES_11DEC.get(path, title)
     desc = SEO_DESCS_11DEC.get(path, desc)
-    desc = desc.replace("...", ".").strip()
+    desc = desc.strip()
+    if desc.endswith("..."):  # pre-truncated excerpt: drop partial last word, pad loop completes it
+        desc = desc[:-3].rsplit(" ", 1)[0].rstrip(" ,;:\u2014-") + "."
+    desc = desc.replace("...", ".")
+    _dangle = {"a","an","the","and","or","to","of","for","with","from","in","on","at","by","is","was","are","were","be","it","its","your","you"}
+    while desc.rstrip(".").rsplit(" ",1)[-1].lower() in _dangle or desc.rstrip(".").endswith(("’s","'s")):
+        desc = desc.rstrip(".").rsplit(" ",1)[0].rstrip(" ,;:\u2014-") + "."
     if len(desc) > 160:
         cut = desc[:158]
         desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
-    while len(desc) < 140:
-        desc = desc.rstrip(".") + "." + SEO_PAD_11DEC
-        if len(desc) > 160:
-            cut = desc[:158]; desc = cut[:cut.rfind(" ")].rstrip(" ,;:") + "."
+    desc = desc.rstrip(".") + "."
+    for _extra in (SEO_PAD_11DEC, " Checked and dated on the page.",
+                   " Sources are linked on the page.", " Updated by the Wire desk.",
+                   " Dated and sourced.", " Dated."):
+        if len(desc) >= 140:
             break
+        if len(desc) + len(_extra) <= 160:  # never truncate a pad mid-sentence
+            desc = desc + _extra
     return title, desc
+
+# --- 11 Dec 2026 SEO/query pass: BreadcrumbList schema (matches visible Home crumb) ---
+def _crumb_schema(path, title):
+    if path == "/":
+        return ""
+    name = title.split(" | ")[0].split(" \u2014 ")[0].strip()
+    if path.startswith("/category/"):
+        slug = path.strip("/").split("/")[-1]
+        name = {"uae": "UAE"}.get(slug, slug.replace("-", " ").title())
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": name, "item": BASE + path}]}
+    return '<script type="application/ld+json">' + json.dumps(data) + '</script>\n'
 
 def head(title, desc, path, extra="", noindex=False):
     title, desc = _seo_fix_11dec(title, desc, path)
+    if path == "/saved/": noindex = True  # personal list, no search value
     robots = "noindex, follow" if noindex else "index, follow"
     canon = "" if noindex else f'<link rel="canonical" href="{BASE}{path}">'
     return f"""<!DOCTYPE html>
@@ -619,12 +643,18 @@ gtag('config', 'G-TK7PWKHGN0');
 </script>
 {canon}
 <meta property="og:site_name" content="{SITE}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if path.startswith('/posts/') else 'website'}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{BASE}{path}">
 <meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gulf Settlement Wire">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}/assets/og.png">
 <meta name="theme-color" content="{ACCENT}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -636,7 +666,7 @@ gtag('config', 'G-TK7PWKHGN0');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
-{extra}</head>
+{_crumb_schema(path, title) if not noindex else ""}{extra}</head>
 """
 
 def header(current=""):
@@ -793,7 +823,7 @@ def website_schema():
     return f'<script type="application/ld+json">{json.dumps(data)}</script>\n'
 
 def article_schema(p):
-    data = {"@context": "https://schema.org", "@type": "Article",
+    data = {"@context": "https://schema.org", "@type": "Article", "image": BASE + "/assets/og.png", "inLanguage": "en",
             "headline": p["title"], "description": p["desc"],
             "url": f'{BASE}/posts/{p["slug"]}/',
             "datePublished": DATE, "dateModified": DATE,
@@ -1032,7 +1062,10 @@ def page_post(p):
         return _re.sub(r"\b(hrsd\.gov\.sa|mohre\.gov\.ae|u\.ae|ilo\.org|qiwa\.sa|beoe\.gov\.pk)\b",
                        r'<a href="https://\1" target="_blank" rel="noopener">\1</a>', s)
     srcs = "".join(f"<li>{_lk(s)}</li>" for s in p["sources"])
-    others = [x for x in POSTS if x["slug"] != p["slug"]][:3]
+    _same = [x for x in POSTS if x["slug"] != p["slug"] and x["category"] == p["category"]]
+    _rest = [x for x in POSTS if x["slug"] != p["slug"] and x["category"] != p["category"]]
+    _i = [x["slug"] for x in POSTS].index(p["slug"])
+    others = (_same + _rest[_i % len(_rest):] + _rest)[:3] if _rest else _same[:3]
     rel = "".join(post_card(x) for x in others)
     article_body = insert_in_content(p["body"])
     body = f"""{header()}
@@ -1188,7 +1221,7 @@ def main():
     write("posts.json", json.dumps(index, indent=1))
     write("favicon.svg", FAVICON)
     write("logo.svg", FAVICON)
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>{DATE}</lastmod></url>\n' for u in urls)
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-11</lastmod></url>\n' for u in urls if u != "/saved/")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
