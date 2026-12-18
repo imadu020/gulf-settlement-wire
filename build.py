@@ -730,8 +730,15 @@ gtag('config', 'G-TK7PWKHGN0');
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>{CSS}
+/* Human rounded type - 18 Dec batch 3: Nunito ExtraBold headings/logo,
+   plain copy, sentence-case eyebrows, no coloured headline word. Ads untouched. */
+h1,h2,h3,h4,.logo,.brand,.site-title{font-family:"Nunito","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:800!important;letter-spacing:-.01em!important;line-height:1.12}
+.logo,.brand{font-weight:900!important}
+h1 span,h1 em,h1 strong{color:inherit!important;font-style:normal}
+.eyebrow,.kicker,.section-eyebrow,.hero-eyebrow,.eyebrow-label{text-transform:none!important;letter-spacing:0!important;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:700!important;font-style:normal!important}
+</style>
 {_crumb_schema(path, title) if not noindex else ""}{extra}</head>
 """
 
