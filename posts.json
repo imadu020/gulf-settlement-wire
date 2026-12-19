@@ -4,62 +4,87 @@
   "title": "Saudi end-of-service award: half a month, then a full month \u2014 a worked example",
   "desc": "Saudi Labour Law Article 84: half a month's wage for each of the first five years, a full month for every year after. A worked example on an illustrative SAR 2,000 wage, step by step.",
   "category": "Saudi Arabia",
-  "law": "Saudi Labour Law, Article 84"
+  "law": "Saudi Labour Law, Article 84",
+  "url": "/posts/saudi-end-of-service-award-worked-example/"
  },
  {
   "slug": "resigning-in-saudi-arabia-article-85-fractions",
   "title": "Resigning in Saudi at 2, 5 and 10 years: nothing, a third, two-thirds, or all of it",
   "desc": "Saudi Labour Law Article 85 cuts the end-of-service award when you resign: nothing under 2 years, one-third from 2 to 5, two-thirds after 5, the full award at 10. Worked examples and the 5-year boundary trap.",
   "category": "Saudi Arabia",
-  "law": "Saudi Labour Law, Article 85"
+  "law": "Saudi Labour Law, Article 85",
+  "url": "/posts/resigning-in-saudi-arabia-article-85-fractions/"
  },
  {
   "slug": "uae-gratuity-basic-salary-only",
   "title": "UAE gratuity is on basic salary only: why total-salary maths is wrong",
   "desc": "UAE Federal Decree-Law 33/2021 Article 51: gratuity is 21 days of BASIC salary per year for the first five years and 30 days after \u2014 allowances never count. Worked example showing why total-salary maths doubles the answer.",
   "category": "UAE",
-  "law": "UAE Federal Decree-Law No. 33 of 2021, Article 51"
+  "law": "UAE Federal Decree-Law No. 33 of 2021, Article 51",
+  "url": "/posts/uae-gratuity-basic-salary-only/"
  },
  {
   "slug": "uae-final-dues-14-days-late",
   "title": "Final dues within 14 days (UAE): what to do when they are late",
   "desc": "UAE Federal Decree-Law 33/2021 Article 53: your employer must pay all wages and end-of-service entitlements within 14 days of the contract ending. What counts as final dues, and the steps to take when day 14 passes.",
   "category": "UAE",
-  "law": "UAE Federal Decree-Law No. 33 of 2021, Article 53"
+  "law": "UAE Federal Decree-Law No. 33 of 2021, Article 53",
+  "url": "/posts/uae-final-dues-14-days-late/"
  },
  {
   "slug": "saudi-employer-keeping-passport-fine",
   "title": "Employer keeping your passport in Saudi: the SAR 5,000 fine rule",
   "desc": "In Saudi Arabia an employer may not keep your passport, iqama or medical insurance card \u2014 the violations table sets a fine of SAR 5,000 per worker. What the rule says, why 'company policy' and consent letters do not change it, and how to get your documents back.",
   "category": "Saudi Arabia",
-  "law": "Saudi Labour Law Implementing Regulations \u2014 Table of Violations (Ministerial Decision No. 178743)"
+  "law": "Saudi Labour Law Implementing Regulations \u2014 Table of Violations (Ministerial Decision No. 178743)",
+  "url": "/posts/saudi-employer-keeping-passport-fine/"
  },
  {
   "slug": "saudi-final-settlement-deadline-article-88",
   "title": "Saudi final settlement deadline: one week, or two if you resigned (Article 88)",
   "desc": "Saudi Labour Law Article 88: your employer must pay your wage and settle all entitlements within one week of the contract ending \u2014 two weeks if you ended the contract. What the deadline covers, when the clock starts, and what to do when it passes.",
   "category": "Saudi Arabia",
-  "law": "Saudi Labour Law, Article 88"
+  "law": "Saudi Labour Law, Article 88",
+  "url": "/posts/saudi-final-settlement-deadline-article-88/"
  },
  {
   "slug": "notice-period-pay-saudi-uae-who-owes-whom",
   "title": "Notice pay: 30, 60 or 90 days \u2014 who owes whom in Saudi Arabia and the UAE",
   "desc": "Notice periods decide real money at the end of a Gulf job. Saudi Arabia: 30 days if you resign, 60 if the employer ends an open-ended contract (Article 75). UAE: 30 to 90 days as your contract says (Article 43). Whoever skips notice pays the wage for it.",
   "category": "Leaving the Gulf",
-  "law": "Saudi Labour Law Arts 75\u201376 \u00b7 UAE Federal Decree-Law No. 33 of 2021, Article 43"
+  "law": "Saudi Labour Law Arts 75\u201376 \u00b7 UAE Federal Decree-Law No. 33 of 2021, Article 43",
+  "url": "/posts/notice-period-pay-saudi-uae-who-owes-whom/"
  },
  {
   "slug": "unused-leave-pay-final-settlement",
   "title": "Unused leave pay in your final settlement: Saudi Article 111 and UAE Article 29",
   "desc": "Leave you earned but never took is cash in your final settlement. Saudi Arabia: Article 111 pays for untaken days plus a part-year share, on your actual wage. UAE: Article 29 pays for unused days on your basic wage. Worked examples for both.",
   "category": "Leaving the Gulf",
-  "law": "Saudi Labour Law Arts 109 & 111 \u00b7 UAE Federal Decree-Law No. 33 of 2021, Article 29"
+  "law": "Saudi Labour Law Arts 109 & 111 \u00b7 UAE Federal Decree-Law No. 33 of 2021, Article 29",
+  "url": "/posts/unused-leave-pay-final-settlement/"
  },
  {
   "slug": "gulf-final-exit-master-checklist",
   "title": "The Gulf final-exit master checklist",
   "desc": "Leaving Saudi Arabia or the UAE for good: the full sequence \u2014 calculating your end-of-service money, getting your passport back, clearing your dues inside the legal deadlines, and protecting your record for the next job. The Wire desk's pillar checklist.",
   "category": "Leaving the Gulf",
-  "law": "Saudi Labour Law Arts 84\u201385 \u00b7 UAE Federal Decree-Law No. 33 of 2021, Arts 51 & 53"
+  "law": "Saudi Labour Law Arts 84\u201385 \u00b7 UAE Federal Decree-Law No. 33 of 2021, Arts 51 & 53",
+  "url": "/posts/gulf-final-exit-master-checklist/"
+ },
+ {
+  "slug": "dismissed-or-probation-gratuity-saudi-uae",
+  "title": "Dismissed or still on probation: do you still get gratuity in Saudi Arabia and the UAE?",
+  "desc": "Saudi Article 80 dismissal and probation can mean no end-of-service award at all. In the UAE, dismissal without notice under Article 44 does not remove gratuity. Check your case in the picker.",
+  "category": "Leaving the Gulf",
+  "law": "Saudi Labour Law Arts 80, 84-85, 87 \u00b7 UAE Federal Decree-Law No. 33 of 2021, Arts 44, 45, 51",
+  "url": "/posts/dismissed-or-probation-gratuity-saudi-uae/"
+ },
+ {
+  "slug": "what-is-included-in-final-settlement",
+  "title": "What else is in final settlement besides gratuity?",
+  "desc": "Final settlement checklist: gratuity, unused leave pay, notice pay, deadlines.",
+  "category": "Leaving the Gulf",
+  "law": "Saudi Arts 84-88, 111 \u00b7 UAE Arts 29, 43, 51, 53",
+  "url": "/what-is-included-in-final-settlement/"
  }
 ]

@@ -10,7 +10,7 @@ import json, os, html as _html
 
 BASE = "https://gulf-settlement-wire.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "5 December 2026"
+CHECKED = "19 December 2026"
 DATE = "2026-12-05"
 INDEXNOW_KEY = "cd28c708ed2e01fb2404d06555c00c87"
 ACCENT = "#795548"
@@ -240,7 +240,19 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--rb-soft);border-
 .hero-band .hero-free strong{color:var(--rb-brand)}
 .stat .lab,.proof-note,.hero-band .proof-note{color:#4a4238}
 @media (max-width:700px){.header-in{flex-direction:row;align-items:center}}
-
+.qa10{max-width:860px;margin:2.5rem 0;padding:1.4rem 1.2rem;border:2px solid var(--rb-ink);border-radius:12px;background:#fff;box-shadow:5px 5px 0 var(--rb-soft)}
+.qa10 h2{margin-top:0}.qa10 h3{margin:1.1rem 0 .3rem}.qa10 p{line-height:1.65}
+.qa10 .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.qa10 .links a{border:2px solid var(--rb-brand);color:var(--rb-brand);border-radius:999px;padding:.35rem .8rem;text-decoration:none;font-weight:700}
+.trust-strip{font-weight:700;color:var(--rb-brand);margin:14px 0}
+.picker{border:2px solid var(--rb-ink);border-radius:12px;padding:20px 22px;margin:22px 0;box-shadow:5px 5px 0 var(--rb-soft);max-width:760px}
+.picker label{display:block;font-weight:700;margin:14px 0 4px}
+.picker select,.picker input{width:100%;max-width:420px;padding:10px 12px;border:2px solid var(--rb-brand);border-radius:8px;font-size:1rem;background:#fff}
+.picker .verdict{margin-top:18px;border-left:6px solid var(--rb-brand);background:#faf6f3;padding:12px 16px;border-radius:6px}
+.picker .verdict .big{font-size:1.35rem;font-weight:800;color:var(--rb-brand)}
+.copy-btn{margin-top:12px;background:#fff;color:var(--rb-brand);border:2px solid var(--rb-brand);border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer}
+.copy-btn:hover{background:#faf6f3}
+.tbl-wrap{overflow-x:auto}
 """
 
 # ---------------------------------------------------------------- posts
@@ -639,13 +651,102 @@ POSTS = [
     "UAE Federal Decree-Law No. 33 of 2021, Articles 51 and 53 — official text via the UAE Legislation portal and u.ae.",
     "Bureau of Emigration and Overseas Employment (BEOE), Government of Pakistan — overseas employment registration statistics for 2025 (762,499 registered; 530,256 to Saudi Arabia), beoe.gov.pk.",
   ]),
+ dict(
+  slug="dismissed-or-probation-gratuity-saudi-uae",
+  title="Dismissed or still on probation: do you still get gratuity in Saudi Arabia and the UAE?",
+  desc="Saudi Article 80 dismissal and probation can mean no end-of-service award at all. In the UAE, dismissal without notice under Article 44 does not remove gratuity. Check your case in the picker.",
+  category="leaving-the-gulf",
+  law="Saudi Labour Law Arts 80, 84-85, 87 \u00b7 UAE Federal Decree-Law No. 33 of 2021, Arts 44, 45, 51",
+  read="7 min read",
+  body="""
+<p>Most gratuity guides assume a clean ending: the contract expired, or you resigned with notice. Real endings are messier. You were dismissed. You are still on probation. You walked out. This post answers the question those guides skip \u2014 <strong>does the way the job ended kill your gratuity?</strong> In Saudi Arabia it can. In the UAE, under the current law, it usually cannot. Pick your case below, then read the rule behind the verdict.</p>
+<div class="picker" id="verdict-picker">
+<h2>Check your case in 10 seconds</h2>
+<label for="vp-country">Country</label>
+<select id="vp-country"><option value="saudi">Saudi Arabia</option><option value="uae">UAE</option></select>
+<label for="vp-ending">How did the job end (or how will it end)?</label>
+<select id="vp-ending">
+<option value="employer">Employer ended it / contract expired</option>
+<option value="resign">I resigned (with notice)</option>
+<option value="dismissed">Dismissed for serious misconduct</option>
+<option value="probation">Ended during probation</option>
+<option value="walkout">I left without serving notice</option>
+</select>
+<label for="vp-years">Years of service (whole years is fine)</label>
+<input type="number" id="vp-years" value="3" min="0" step="any">
+<div class="verdict" id="vp-out" aria-live="polite"></div>
+<button type="button" class="copy-btn" id="vp-copy">Copy this verdict</button>
+<p class="trust-strip">Free \u00b7 No sign-up \u00b7 Runs on your device \u00b7 Information, not legal advice</p>
+</div>
+<h2>Saudi Arabia: dismissal and probation can mean nothing</h2>
+<p>Article 80 of the Saudi Labour Law is the hard edge. An employer may terminate <strong>without the end-of-service award, without notice and without compensation</strong> \u2014 but only in the nine cases the article lists, and only after giving you the chance to state your reasons for objecting. The listed cases include assaulting the employer or a superior at work, deliberately failing core duties, disclosing work secrets, forgery to get the job, being on probation, and long unexcused absence (more than 30 days in a year or 15 days in a row, after written warnings).</p>
+<p>Two protections matter. First, the list is closed: a dismissal for a reason outside Article 80 is not an Article 80 dismissal, whatever the letter says. Second, the chance to object is part of the rule \u2014 no chance to object, and the dismissal can be challenged. Even when Article 80 is validly used, it removes only the award, notice pay and compensation. <strong>Wages for days worked and pay for unused leave (Article 111) are still yours.</strong></p>
+<p>Probation is its own case in the list: if the contract ends during a written probation period, no award is due. And ordinary resignation follows Article 85 \u2014 nothing under two years, one-third from two to five years, two-thirds after five, the full award at ten \u2014 except the Article 87 cases (force majeure, or a woman ending her contract within six months of marriage or three months of childbirth), which pay the full award. Run the figures in our <a href="/calculators/">Saudi calculator</a>, which now includes the Article 87 case.</p>
+<h2>UAE: dismissal without notice does not remove gratuity</h2>
+<p>The UAE rule surprises most workers. Article 44 of Federal Decree-Law No. 33 of 2021 lets an employer dismiss without notice for serious cases \u2014 forged documents, assault at work, disclosing secrets, long unexcused absence and similar \u2014 after a written investigation. But Article 51 gives the gratuity to a full-time foreign worker with <strong>one or more years of continuous service</strong> at the end of service, and it does not cut the amount because you resigned or were dismissed. The old resignation reductions were abolished when the 2021 law took effect on 2 February 2022.</p>
+<p>So in the UAE the questions are simpler: have you completed one year, what is your last <strong>basic</strong> salary, and how long did you serve? 21 days of basic salary per year for the first five years, 30 days per year after, capped at two years' wage \u2014 see our <a href="/posts/uae-gratuity-basic-salary-only/">basic-salary explainer</a>. Probation (maximum six months) simply means you have not reached the one-year line yet; if you stay on, probation time counts toward your service. Leaving without notice does not erase the gratuity either, but you owe a notice allowance for the unserved period, which can be set against your final settlement \u2014 unless you left under one of the Article 45 cases (for example the employer breached the contract and did not fix it after notice through MOHRE), where you keep your end-of-service rights.</p>
+<h2>Every ending, side by side</h2>
+<div class="tbl-wrap"><table>
+<tr><th>How it ended</th><th>Saudi Arabia</th><th>UAE</th></tr>
+<tr><td>Employer ended it / contract expired</td><td>Full award (Article 84)</td><td>Full gratuity after 1 year (Article 51)</td></tr>
+<tr><td>You resigned with notice</td><td>Article 85 fractions: 0 / \u2153 / \u2154 / full at 10 years</td><td>Full gratuity after 1 year \u2014 no reduction</td></tr>
+<tr><td>Dismissed for serious misconduct</td><td>No award if a listed Article 80 case + chance to object</td><td>Gratuity kept after 1 year; dismissal is without notice (Article 44)</td></tr>
+<tr><td>Ended during probation</td><td>No award (Article 80)</td><td>No gratuity yet \u2014 under the 1-year line; probation counts if you stay</td></tr>
+<tr><td>You left without notice</td><td>Resignation fractions, plus notice pay can be claimed from you</td><td>Gratuity kept after 1 year, minus notice allowance owed (Article 45 cases excepted)</td></tr>
+</table></div>
+<p>Whichever country: unpaid wages and unused-leave pay are separate lines in the settlement and do not disappear with the gratuity. Check the whole sheet against our <a href="/what-is-included-in-final-settlement/">final settlement checklist</a> before you sign, and remember the payment deadlines \u2014 <a href="/posts/uae-final-dues-14-days-late/">14 days in the UAE</a>, <a href="/posts/saudi-final-settlement-deadline-article-88/">one to two weeks in Saudi Arabia</a>.</p>
+<h2>Questions, answered</h2>
+<h3>Do I get gratuity if I am dismissed in Saudi Arabia?</h3>
+<p>Only if the dismissal is outside Article 80. A valid Article 80 dismissal \u2014 one of the nine listed cases, with a chance for you to object \u2014 pays no end-of-service award, no notice and no compensation. Wages worked and unused-leave pay are still due.</p>
+<h3>Do I get gratuity if I am dismissed in the UAE?</h3>
+<p>Yes, if you have completed one year of continuous service. Article 44 dismissal is without notice, but Article 51 gratuity is not removed by dismissal or resignation under the current law.</p>
+<h3>Is gratuity paid during probation?</h3>
+<p>No in either country: Saudi Arabia lists probation in Article 80 (no award), and UAE probation is under the one-year minimum for gratuity. In the UAE, probation time counts toward service once you continue past one year.</p>
+<script>
+function vpVerdict(){
+  var c=document.getElementById('vp-country').value, e=document.getElementById('vp-ending').value;
+  var y=Math.max(parseFloat(document.getElementById('vp-years').value)||0,0);
+  var big='', why='';
+  if(c==='saudi'){
+    if(e==='employer'){big='Full award';why='Article 84: half a month\u2019s last wage per year for the first five years, a full month per year after.';}
+    else if(e==='resign'||e==='walkout'){
+      if(y<2){big='No award on resignation';why='Article 85 pays nothing under two years (Article 87 exceptions aside).';}
+      else if(y<=5){big='One-third of the award';why='Article 85: two years up to and including five pays one-third.';}
+      else if(y<10){big='Two-thirds of the award';why='Article 85: more than five and under ten years pays two-thirds.';}
+      else{big='Full award';why='Article 85: ten years or more pays the full award even on resignation.';}
+      if(e==='walkout') why+=' Leaving without notice can also make you owe notice pay.';
+    }
+    else if(e==='dismissed'){big='No award \u2014 if Article 80 truly applies';why='Only the nine listed cases, and only after you were given the chance to object. Wages worked and unused-leave pay are still due.';}
+    else{big='No award in probation';why='Probation is an Article 80 case in Saudi Arabia. Wages worked and unused-leave pay are still due.';}
+  } else {
+    if(y<1){big='No gratuity yet';why='UAE gratuity needs one or more years of continuous service (Article 51). Probation time counts once you pass one year.';}
+    else if(e==='dismissed'){big='Full gratuity kept';why='Article 44 dismissal is without notice, but Article 51 gratuity is not removed by dismissal under the current law.';}
+    else if(e==='walkout'){big='Full gratuity, minus notice owed';why='Gratuity still accrues after one year, but the notice allowance for unserved notice can be set against your settlement (Article 45 cases keep full rights).';}
+    else if(e==='probation'){big='Check your dates';why='UAE probation is at most six months, so a year or more of service means you are past probation \u2014 gratuity follows Article 51.';}
+    else{big='Full gratuity';why='Article 51: 21 days of basic salary per year for the first five years, 30 days after, capped at two years\u2019 wage. Resigning does not reduce it.';}
+  }
+  document.getElementById('vp-out').innerHTML='<p class="big">'+big+'</p><p>'+why+'</p>';
+  return big+' \u2014 '+why;
+}
+['vp-country','vp-ending','vp-years'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('input',vpVerdict);el.addEventListener('change',vpVerdict);});
+vpVerdict();
+document.getElementById('vp-copy').addEventListener('click',function(){
+  var t='Gulf Settlement Wire verdict: '+vpVerdict()+' Information, not legal advice. https://gulf-settlement-wire.pages.dev/posts/dismissed-or-probation-gratuity-saudi-uae/';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);this.textContent='Copied';}
+});
+</script>
+""",
+  sources=[
+   "Saudi Labour Law (Royal Decree No. M/51), Articles 80, 84, 85, 87 and 111 \u2014 official English text published by HRSD, hrsd.gov.sa.",
+   "UAE Federal Decree-Law No. 33 of 2021, Articles 44, 45 and 51 \u2014 official text via the UAE Legislation portal; termination and gratuity guidance on u.ae.",
+  ]),
 ]
 
 POST = {p["slug"]: p for p in POSTS}
 
 # ---------------------------------------------------------------- templates
 # --- 11 Dec 2026 review: SEO titles (<=60) + description range guard ---
-SEO_TITLES_11DEC = {'/': 'Gulf Settlement Wire — Gratuity & Exit Rights', '/calculators/': 'Saudi & UAE Gratuity Calculators — Gulf Wire', '/posts/gulf-final-exit-master-checklist/': 'Gulf Final-Exit Master Checklist', '/posts/notice-period-pay-saudi-uae-who-owes-whom/': 'Notice Pay in Saudi & UAE: Who Owes Whom', '/posts/resigning-in-saudi-arabia-article-85-fractions/': 'Resigning in Saudi: Article 85 Fractions', '/posts/saudi-employer-keeping-passport-fine/': 'Saudi Employer Keeping Passport: SAR 5,000 Fine', '/posts/saudi-end-of-service-award-worked-example/': 'Saudi End-of-Service Award: Worked Example', '/posts/saudi-final-settlement-deadline-article-88/': 'Saudi Final Settlement Deadline: Article 88', '/posts/uae-final-dues-14-days-late/': 'UAE Final Dues in 14 Days: If They Are Late', '/posts/uae-gratuity-basic-salary-only/': 'UAE Gratuity on Basic Salary Only, Explained', '/posts/unused-leave-pay-final-settlement/': 'Unused Leave Pay: Saudi & UAE Final Settlement'}
+SEO_TITLES_11DEC = {'/': 'Gulf Settlement Wire — Gratuity & Exit Rights', '/calculators/': 'Saudi & UAE Gratuity Calculators — Gulf Wire', '/posts/gulf-final-exit-master-checklist/': 'Gulf Final-Exit Master Checklist', '/posts/notice-period-pay-saudi-uae-who-owes-whom/': 'Notice Pay in Saudi & UAE: Who Owes Whom', '/posts/resigning-in-saudi-arabia-article-85-fractions/': 'Resigning in Saudi: Article 85 Fractions', '/posts/saudi-employer-keeping-passport-fine/': 'Saudi Employer Keeping Passport: SAR 5,000 Fine', '/posts/saudi-end-of-service-award-worked-example/': 'Saudi End-of-Service Award: Worked Example', '/posts/saudi-final-settlement-deadline-article-88/': 'Saudi Final Settlement Deadline: Article 88', '/posts/uae-final-dues-14-days-late/': 'UAE Final Dues in 14 Days: If They Are Late', '/posts/uae-gratuity-basic-salary-only/': 'UAE Gratuity on Basic Salary Only, Explained', '/posts/unused-leave-pay-final-settlement/': 'Unused Leave Pay: Saudi & UAE Final Settlement', '/posts/dismissed-or-probation-gratuity-saudi-uae/': 'Dismissed or on Probation: Gratuity in Saudi & UAE', '/what-is-included-in-final-settlement/': 'What Is Included in Final Settlement?'}
 SEO_DESCS_11DEC = {}
 SEO_PAD_11DEC = ' The governing article of law and a worked example are printed in every post.'
 def _seo_fix_11dec(title, desc, path):
@@ -734,10 +835,10 @@ gtag('config', 'G-TK7PWKHGN0');
 <style>{CSS}
 /* Human rounded type - 18 Dec batch 3: Nunito ExtraBold headings/logo,
    plain copy, sentence-case eyebrows, no coloured headline word. Ads untouched. */
-h1,h2,h3,h4,.logo,.brand,.site-title{font-family:"Nunito","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:800!important;letter-spacing:-.01em!important;line-height:1.12}
-.logo,.brand{font-weight:900!important}
-h1 span,h1 em,h1 strong{color:inherit!important;font-style:normal}
-.eyebrow,.kicker,.section-eyebrow,.hero-eyebrow,.eyebrow-label{text-transform:none!important;letter-spacing:0!important;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:700!important;font-style:normal!important}
+h1,h2,h3,h4,.logo,.brand,.site-title{{font-family:"Nunito","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:800!important;letter-spacing:-.01em!important;line-height:1.12}}
+.logo,.brand{{font-weight:900!important}}
+h1 span,h1 em,h1 strong{{color:inherit!important;font-style:normal}}
+.eyebrow,.kicker,.section-eyebrow,.hero-eyebrow,.eyebrow-label{{text-transform:none!important;letter-spacing:0!important;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:700!important;font-style:normal!important}}
 </style>
 {_crumb_schema(path, title) if not noindex else ""}{extra}</head>
 """
@@ -957,7 +1058,11 @@ def insert_in_content(body):
 # ---------------------------------------------------------------- pages
 def page_home():
     cards = post_grid_with_ad(POSTS)
-    extra = blog_schema() + website_schema()
+    _home_faqs = [("How is end-of-service gratuity calculated in Saudi Arabia?", "Article 84: half a month\u2019s wage for each of the first five years, a full month for every year after. Resigning reduces it under Article 85 until 10 years."),
+     ("How is UAE gratuity calculated \u2014 basic or total salary?", "Basic salary only: 21 days per year for the first five years, 30 days after. Allowances never count."),
+     ("Do I still get gratuity if I am dismissed or on probation?", "Saudi Arabia: a valid Article 80 dismissal or ending in probation means no award. UAE: dismissal without notice does not remove gratuity after one year."),
+     ("How long does the employer have to pay final settlement?", "UAE: 14 days from contract end. Saudi: one week, or two weeks if you resigned.")]
+    extra = blog_schema() + website_schema() + '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _home_faqs]}) + '</script>\n' 
     body = f"""{header("/")}
 <section class="hero"><div class="wrap">
     <p class="kicker">The Wire desk · Worker-side, in plain English</p>
@@ -987,6 +1092,13 @@ def page_home():
     <p>Every post on this site carries its sources and a checked-on date. <strong>Information, not legal advice</strong> — for a live dispute, the labour ministries (HRSD and MOHRE) are the official route.</p>
     <p>This Wire covers the Gulf settlement and gratuity topics it has verified — it does not cover all labour law.</p>
   </div></div>
+  <section class="qa10" aria-label="Answer in 10 seconds"><h2>Answer in 10 seconds</h2>
+  <h3>How is end-of-service gratuity calculated in Saudi Arabia?</h3><p>Article 84: half a month\u2019s wage for each of the first five years, a full month for every year after. Resigning reduces it under Article 85 until 10 years.</p>
+  <h3>How is UAE gratuity calculated \u2014 basic or total salary?</h3><p>Basic salary only: 21 days per year for the first five years, 30 days after. Allowances never count.</p>
+  <h3>Do I still get gratuity if I am dismissed or on probation?</h3><p>Saudi Arabia: a valid Article 80 dismissal or ending in probation means no award. UAE: dismissal without notice does not remove gratuity after one year. <a href="/posts/dismissed-or-probation-gratuity-saudi-uae/">Check your case</a>.</p>
+  <h3>How long does the employer have to pay final settlement?</h3><p>UAE: 14 days from contract end. Saudi: one week, or two weeks if you resigned.</p>
+  <div lang="ur" dir="rtl"><h3>\u0627\u0631\u062f\u0648 \u0645\u06cc\u06ba \u062e\u0644\u0627\u0635\u06c1</h3><p>\u0622\u062e\u0631\u06cc \u062a\u0635\u0641\u06cc\u06d2 \u0645\u06cc\u06ba \u0635\u0631\u0641 \u06af\u0631\u06cc\u062c\u0648\u06cc\u0679\u06cc \u0646\u06c1\u06cc\u06ba \u06c1\u0648\u062a\u06cc: \u063a\u06cc\u0631 \u0627\u0633\u062a\u0639\u0645\u0627\u0644 \u0634\u062f\u06c1 \u0686\u06be\u0679\u06cc\u0648\u06ba \u06a9\u06cc \u0631\u0642\u0645\u060c \u0646\u0648\u0679\u0633 \u06a9\u06cc \u0631\u0642\u0645 \u0627\u0648\u0631 \u0628\u0642\u0627\u06cc\u0627 \u062a\u0646\u062e\u0648\u0627\u06c1 \u0628\u06be\u06cc \u0634\u0627\u0645\u0644 \u06c1\u0648 \u0633\u06a9\u062a\u06cc \u06c1\u06d2\u06d4 \u0645\u062a\u062d\u062f\u06c1 \u0639\u0631\u0628 \u0627\u0645\u0627\u0631\u0627\u062a \u0645\u06cc\u06ba \u0627\u062f\u0627\u0626\u06cc\u06af\u06cc 14 \u062f\u0646 \u06a9\u06d2 \u0627\u0646\u062f\u0631 \u0627\u0648\u0631 \u0633\u0639\u0648\u062f\u06cc \u0639\u0631\u0628 \u0645\u06cc\u06ba \u0627\u06cc\u06a9 \u0633\u06d2 \u062f\u0648 \u06c1\u0641\u062a\u0648\u06ba \u06a9\u06d2 \u0627\u0646\u062f\u0631 \u06c1\u0648\u0646\u06cc \u0686\u0627\u06c1\u06cc\u06d2\u06d4</p></div>
+  <div class="links"><a href="/what-is-included-in-final-settlement/">Final settlement checklist</a><a href="/posts/dismissed-or-probation-gratuity-saudi-uae/">Dismissed or probation?</a><a href="/calculators/">Gratuity calculators</a><a href="/category/leaving-the-gulf/">Leaving the Gulf guides</a></div></section>
 </main>
 <script>
 fetch('/posts.json').then(r=>r.json()).then(posts=>{{
@@ -995,7 +1107,7 @@ fetch('/posts.json').then(r=>r.json()).then(posts=>{{
     const s=q.value.trim().toLowerCase();
     if(s.length<2){{box.innerHTML='';return;}}
     const hits=posts.filter(p=>(p.title+' '+p.desc+' '+p.category+' '+p.law).toLowerCase().includes(s)).slice(0,6);
-    box.innerHTML=hits.length?hits.map(p=>'<a href="/posts/'+p.slug+'/"><strong>'+p.title+'</strong><br><span>'+p.law+'</span></a>').join(''):'<a href="#">No posts match — try a shorter word.</a>';
+    box.innerHTML=hits.length?hits.map(p=>'<a href="'+(p.url||('/posts/'+p.slug+'/'))+'"><strong>'+p.title+'</strong><br><span>'+p.law+'</span></a>').join(''):'<a href="#">No posts match — try a shorter word.</a>';
   }});
 }});
 </script>
@@ -1017,6 +1129,8 @@ FAQS = [
   "In the UAE, Article 53 gives the employer 14 days from the end of the contract to pay all wages and entitlements. In Saudi Arabia, Article 88 allows one week from the end of the contract — two weeks if you were the one who ended the contract."),
  ("What notice period applies when I leave a Gulf job?",
   "In Saudi Arabia, on an open-ended contract, the worker gives at least 30 days' written notice and the employer at least 60 days (monthly-paid workers), under Article 75. In the UAE, Article 43 sets the notice period in your contract at between 30 and 90 days. In both countries, the side that skips notice pays the other the wage for the period not served."),
+ ("Do I get gratuity if I am dismissed or on probation?",
+  "Saudi Arabia: a valid Article 80 dismissal, or the contract ending during probation, pays no end-of-service award \u2014 but wages worked and unused-leave pay are still due. UAE: dismissal without notice under Article 44 does not remove gratuity once you have one year of service; probation is simply under that one-year line."),
  ("Is unused annual leave paid in my final settlement?",
   "Yes. In Saudi Arabia, Article 111 pays for leave days earned but not taken, plus a proportional share for part of a year, on your actual wage. In the UAE, Article 29 pays for untaken accrued leave in proportion, calculated on your basic wage."),
 ]
@@ -1037,7 +1151,9 @@ function saudiCalc(){
   var first = Math.min(yrs, 5), rest = Math.max(yrs - 5, 0);
   var full = wage * 0.5 * first + wage * rest;
   var frac = 1, label = 'Full award (employer ended the contract, or it expired)';
-  if (mode === 'resign'){
+  if (mode === 'art87'){ frac = 1; label = 'Full award \u2014 Article 87 exception to the resignation fractions'; }
+  else if (mode === 'art80'){ frac = 0; label = 'No award \u2014 Article 80 dismissal or probation (wages and unused leave still due)'; }
+  else if (mode === 'resign'){
     if (yrs < 2){ frac = 0; label = 'Nothing — under 2 years of service (Article 85)'; }
     else if (yrs <= 5){ frac = 1/3; label = 'One-third of the award (Article 85)'; }
     else if (yrs < 10){ frac = 2/3; label = 'Two-thirds of the award (Article 85)'; }
@@ -1071,6 +1187,11 @@ function uaeCalc(){
 ['sa-wage','sa-years','sa-months','sa-mode'].forEach(function(id){ document.getElementById(id).addEventListener('input', saudiCalc); document.getElementById(id).addEventListener('change', saudiCalc); });
 ['ua-basic','ua-years','ua-months'].forEach(function(id){ document.getElementById(id).addEventListener('input', uaeCalc); });
 saudiCalc(); uaeCalc();
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+  var el=document.getElementById(b.getAttribute('data-copy'));
+  var t=el.innerText.replace(/\\n+/g,' | ')+' \u2014 Gulf Settlement Wire calculators, information not legal advice.';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);b.textContent='Copied';}
+});});
 </script>
 """
 
@@ -1100,8 +1221,11 @@ def page_calculators():
     <select id="sa-mode">
       <option value="end">Employer ended it / contract expired</option>
       <option value="resign">I resigned</option>
+      <option value="art87">I resigned \u2014 Article 87 case (force majeure / marriage / childbirth)</option>
+      <option value="art80">Dismissed under Article 80 / ended in probation</option>
     </select>
     <div class="result" id="sa-out"></div>
+    <button type="button" class="copy-btn" data-copy="sa-out">Copy Saudi result</button>
   </div>
   <div class="calc">
     <h2>UAE — end-of-service gratuity (Article 51)</h2>
@@ -1113,7 +1237,19 @@ def page_calculators():
       <div><label for="ua-months">Extra months</label><input type="number" id="ua-months" value="0" min="0" max="11" step="any"></div>
     </div>
     <div class="result" id="ua-out"></div>
+    <button type="button" class="copy-btn" data-copy="ua-out">Copy UAE result</button>
   </div>
+  <p class="trust-strip">Free \u00b7 No sign-up \u00b7 Runs on your device \u00b7 Nothing you type is sent anywhere</p>
+  <h2 class="sec">Saudi Arabia vs UAE, honestly compared</h2>
+  <div class="tbl-wrap"><table style="border-collapse:collapse;width:100%">
+  <tr><th style="border:1px solid #d8cbc4;padding:8px 10px;text-align:left;background:#795548;color:#fff">Rule</th><th style="border:1px solid #d8cbc4;padding:8px 10px;text-align:left;background:#795548;color:#fff">Saudi Arabia</th><th style="border:1px solid #d8cbc4;padding:8px 10px;text-align:left;background:#795548;color:#fff">UAE</th></tr>
+  <tr><td style="border:1px solid #d8cbc4;padding:8px 10px">Wage used</td><td style="border:1px solid #d8cbc4;padding:8px 10px">Last actual wage (basic + fixed allowances)</td><td style="border:1px solid #d8cbc4;padding:8px 10px">Last basic salary only</td></tr>
+  <tr><td style="border:1px solid #d8cbc4;padding:8px 10px">Rate</td><td style="border:1px solid #d8cbc4;padding:8px 10px">Half a month/yr (first 5), then 1 month/yr</td><td style="border:1px solid #d8cbc4;padding:8px 10px">21 days/yr (first 5), then 30 days/yr</td></tr>
+  <tr><td style="border:1px solid #d8cbc4;padding:8px 10px">If you resign</td><td style="border:1px solid #d8cbc4;padding:8px 10px">Fractions until 10 years (Article 85)</td><td style="border:1px solid #d8cbc4;padding:8px 10px">No reduction after 1 year</td></tr>
+  <tr><td style="border:1px solid #d8cbc4;padding:8px 10px">Dismissed / probation</td><td style="border:1px solid #d8cbc4;padding:8px 10px">No award under Article 80</td><td style="border:1px solid #d8cbc4;padding:8px 10px">Gratuity kept after 1 year</td></tr>
+  <tr><td style="border:1px solid #d8cbc4;padding:8px 10px">Payment deadline</td><td style="border:1px solid #d8cbc4;padding:8px 10px">1 week (2 if you resigned)</td><td style="border:1px solid #d8cbc4;padding:8px 10px">14 days</td></tr>
+  </table></div>
+  <p>Dismissed or still on probation? <a href="/posts/dismissed-or-probation-gratuity-saudi-uae/">Check your case in the verdict picker</a>. What else belongs in the settlement? <a href="/what-is-included-in-final-settlement/">The final settlement checklist</a>.</p>
   <h2 class="sec">Questions workers ask us</h2>
   <div class="faq">{faq_html}</div>
   <div class="source-box">
@@ -1127,6 +1263,58 @@ def page_calculators():
 {CALC_JS}"""
     extra = web_schema("Gratuity calculators — " + SITE, desc, "/calculators/") + faq_schema()
     return head(f"Gratuity calculators: Saudi Arabia & UAE — {SITE}", desc, "/calculators/", extra) + body + footer()
+
+
+def page_what_included():
+    desc = ("Final settlement checklist for Saudi Arabia and UAE: gratuity, unused leave pay, "
+            "notice pay, unpaid wages and the payment deadlines \u2014 and what to check in your contract before you sign.")
+    faqs = [("How is end-of-service gratuity calculated in Saudi Arabia?",
+             "Article 84: half a month\u2019s wage for each of the first five years, a full month for every year after. Resigning reduces it under Article 85 until 10 years."),
+            ("How is UAE gratuity calculated \u2014 basic or total salary?",
+             "Basic salary only: 21 days per year for the first five years, 30 days after. Allowances never count."),
+            ("How long does the employer have to pay final settlement?",
+             "UAE: 14 days from contract end. Saudi: one week, or two weeks if you resigned."),
+            ("Do I get gratuity if I resign in the UAE?",
+             "Yes \u2014 after one year of service, the old resignation reduction was abolished under the current law.")]
+    faq_ld = '<script type="application/ld+json">' + json.dumps(
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": q,
+                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}) + '</script>\n'
+    body = f"""{header()}
+<main class="wrap">
+  <article class="post">
+    <p class="kicker">Leaving the Gulf \u00b7 Final settlement</p>
+    <h1>What else is in final settlement besides gratuity?</h1>
+    <p class="meta">By the Wire desk \u00b7 Checked on {CHECKED}</p>
+    {NOTICE}
+    <p>Gratuity is only one line. A complete final settlement can include unused leave pay, notice pay and unpaid wages \u2014 and each country sets a deadline for payment. Work through the checklist before you sign anything.</p>
+    <h2>The checklist</h2>
+    <ul>
+      <li><strong>End-of-service gratuity</strong> \u2014 Saudi Article 84: half a month\u2019s wage per year for the first five years, a full month after. UAE Article 51: 21 days of basic salary per year for the first five years, 30 days after. Resignation fractions apply in Saudi (Article 85); UAE gratuity is on basic salary only. Dismissed or on probation? <a href="/posts/dismissed-or-probation-gratuity-saudi-uae/">Check whether the award survives</a>.</li>
+      <li><strong>Unused leave pay</strong> \u2014 leave earned but not taken is cash in your settlement (Saudi Article 111, UAE Article 29). <a href="/posts/unused-leave-pay-final-settlement/">How it is worked out</a>.</li>
+      <li><strong>Notice pay</strong> \u2014 whoever skips the notice period pays the wage for it (Saudi Articles 75\u201376; UAE Article 43, 30\u201390 days as contracted). <a href="/posts/notice-period-pay-saudi-uae-who-owes-whom/">Who owes whom</a>.</li>
+      <li><strong>Unpaid wages and overtime</strong> up to your last working day.</li>
+      <li><strong>Air ticket</strong> \u2014 only if your contract or the applicable rules provide it; check your contract wording rather than assuming.</li>
+    </ul>
+    <h2>Payment deadlines</h2>
+    <p>UAE: all wages and end-of-service entitlements within <strong>14 days</strong> of the contract ending (Article 53). Saudi: within <strong>one week</strong>, or <strong>two weeks</strong> if you ended the contract (Article 88). If the deadline passes, complain through MOHRE (UAE) or HRSD (Saudi) with your contract and payslips ready.</p>
+    <h2>Run your numbers</h2>
+    <p>Use the <a href="/calculators/">gratuity calculators</a> for your country and years of service, then compare line by line with the employer\u2019s settlement sheet. Do not sign a full-and-final receipt for an amount you have not verified.</p>
+    <div class="qa10"><h2>Answer in 10 seconds</h2>
+    {''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in faqs)}
+    <p class="trust-strip">Free \u00b7 No sign-up \u00b7 Information, not legal advice</p>
+    <div class="links"><a href="/calculators/">Gratuity calculators</a><a href="/posts/dismissed-or-probation-gratuity-saudi-uae/">Dismissed or probation?</a><a href="/category/leaving-the-gulf/">Leaving the Gulf guides</a></div></div>
+    <div class="source-box"><h2>Sources \u2014 checked on {CHECKED}</h2><ul>
+      <li>Saudi Labour Law (Royal Decree No. M/51), Articles 75\u201376, 84, 85, 88 and 111 \u2014 official English text published by HRSD, hrsd.gov.sa.</li>
+      <li>UAE Federal Decree-Law No. 33 of 2021, Articles 29, 43, 51 and 53 \u2014 official text via the UAE Legislation portal and u.ae.</li>
+    </ul></div>
+  </article>
+</main>
+"""
+    return head("What Is Included in Final Settlement? Gratuity, Leave, Notice, Ticket",
+                desc, "/what-is-included-in-final-settlement/",
+                web_schema("What is included in final settlement", desc,
+                           "/what-is-included-in-final-settlement/") + faq_ld) + body + footer()
 
 def page_post(p):
     import re as _re
@@ -1284,16 +1472,23 @@ def main():
         emit(f'posts/{p["slug"]}/index.html', page_post(p), f'/posts/{p["slug"]}/')
     for slug in CATEGORIES:
         emit(f"category/{slug}/index.html", page_category(slug), f"/category/{slug}/")
+    emit("what-is-included-in-final-settlement/index.html", page_what_included(), "/what-is-included-in-final-settlement/")
     emit("saved/index.html", page_saved(), "/saved/")
     emit("about/index.html", page_about(), "/about/")
     emit("privacy/index.html", page_privacy(), "/privacy/")
     write("404.html", page_404())
     index = [{"slug": p["slug"], "title": p["title"], "desc": p["desc"],
-              "category": CATEGORIES[p["category"]][0], "law": p["law"]} for p in POSTS]
+              "category": CATEGORIES[p["category"]][0], "law": p["law"],
+              "url": f'/posts/{p["slug"]}/'} for p in POSTS]
+    index.append({"slug": "what-is-included-in-final-settlement",
+                  "title": "What else is in final settlement besides gratuity?",
+                  "desc": "Final settlement checklist: gratuity, unused leave pay, notice pay, deadlines.",
+                  "category": "Leaving the Gulf", "law": "Saudi Arts 84-88, 111 \u00b7 UAE Arts 29, 43, 51, 53",
+                  "url": "/what-is-included-in-final-settlement/"})
     write("posts.json", json.dumps(index, indent=1))
     write("favicon.svg", FAVICON)
-    write("logo.svg", FAVICON)
-    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-11</lastmod></url>\n' for u in urls if u != "/saved/")
+    # logo.svg is the 13 Dec brand mark - generator must not overwrite it
+    items = "".join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-12-19</lastmod></url>\n' for u in urls if u != "/saved/")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
